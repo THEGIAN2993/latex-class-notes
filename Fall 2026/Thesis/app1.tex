@@ -1,273 +1,729 @@
+\chapter{Topological Preliminaries}
 
+\section{Topological Vector Spaces}
 
-\chapter{Complex Variables}
+\noindent Throughout, assume $X$ to be a topological space.
 
-\section{Basic Definitions and Results}
+\subsection{Topological Bases}
 
 \begin{definition}
-	Let $G \subset \bbC$ be open and $f:G \rightarrow \bbC$.
+	If $E \subset X$, a \emph{neighborhood} of $E$ is a set $A \subset X$ such that $E \subset \Int A$.
+\end{definition}
+
+\begin{definition}
+	If $\scrE \subset \scrP(X)$, the topology \emph{generated} by $\scrE$, denoted by $\scrT(\scrE)$, is defined as the intersection of all topologies on $X$ containing $\scrE$. The generating set $\scrE$ is called a \emph{subbase}.
+\end{definition}
+
+\begin{definition}
+	If $\scrT$ is a topology on $X$, a \emph{local base} for $T$ at $x \in X$ is a family $\scrN \subseteq \scrT$ such that:
 	\mbox{}
-	\begin{enumerate}[label = (\arabic*),itemsep=1pt,topsep=3pt]
-		\item The function $f$ is \emph{differentiable at a point $a \in G$} if
-			\[
-				\lim_{h \rightarrow 0}\frac{f(a+h) - f(a)}{h}
-			\] 
-			exists. The value of this limit is denoted $f'(a)$. If $f$ is differentiable for each $a \in G$, then we simply say $f$ is \emph{differentiable}
-		\item The function $f$ is \emph{analytic} if $f$ is continuously differentiable.
-	\end{enumerate}
+	\begin{itemize}[itemsep=1pt,topsep=3pt]
+		\item $x \in V$ for all $V \in \scrN$;
+		\item if $U \in \scrT$ and $x \in U$, there exists $V \in \scrN$ such that $x \in V$ and $V \subseteq U$.
+	\end{itemize}
 \end{definition}
 
 \begin{definition}
-	A \emph{path} is a continuous function $\gamma:[a,b] \rightarrow \bbC$.
-\end{definition}
-
-\begin{definition}
-	Let $\gamma:[a,b] \rightarrow \bbC$ be a path.
-	\mbox{}
-	\begin{enumerate}[label = (\arabic*),itemsep=1pt,topsep=3pt]
-		\item If $\gamma'(t)$ exists for each $t \in [a,b]$ and $\gamma':[a,b] \rightarrow \bbC$ is continuous, then $\gamma$ is a \emph{smooth path}.
-		\item If there is a partition of $[a,b]$ such that $\gamma$ is smooth along each subinterval, then $\gamma$ is \emph{piecewise smooth}.
-		\item If $\gamma$ is of bounded variation, then it is called a \emph{rectifiable path}.
-		\item The set $\{\gamma(t):a \leq t \leq b\}$ is called the \emph{trace} of $\gamma$ and is denoted by $\{\gamma\}$.
-		\item The path $\gamma$ is said to be \emph{closed} if $\gamma(a) = \gamma(b)$.
-	\end{enumerate}
-\end{definition}
-
-\begin{theorem}\label{thm:existence-of-cont-int}
-	Let $\gamma:[a,b] \rightarrow \bbC$ be a rectifiable path, and let $f:[a,b] \rightarrow \bbC$ be continuous. There exists a unique $I \in \bbC$ such that, for every $\epsilon > 0$, there exists $\delta > 0$ with the following property: if $\{t_0 < t_1,\ldots, <t_m\}$ is a partition of $[a,b]$ with $\max \{t_k - t_{k-1} : 1 \leq k \leq m \} < \delta$, then for every choice of points $x_k \in [t_{k-1},t_k]$ we have:
-	\[
-		\left| I - \sum_{k = 1}^{m}  f(x_k) \left( \gamma(t_k) - \gamma(t_{k-1}) \right)  \right| < \epsilon.
-	\] 
-\end{theorem}
-{\color{red}
-\begin{proof}
-		
-\end{proof}}
-
-\begin{definition}
-	The number $I \in \bbC$ established in Theorem~\ref{thm:existence-of-cont-int} is called the \emph{Riemann-Stieltjes integral of $f$ with respect to $\gamma$} over $[a,b]$ and is denoted by:
-	\[
-		\int_{a}^{b} f\,d\gamma.
-	\] 
-\end{definition}
-
-\begin{theorem}
-	If $\gamma$ is a piecewise smooth path and $f:[a,b] \rightarrow \bbC$ is continuous then:
-	\[
-		\int_{a}^{b} f\,d \gamma = \int_{a}^{b} f(t) \gamma'(t)\,dt.
-	\] 
-\end{theorem}
-{\color{red}
-\begin{proof}
-		
-\end{proof}}
-
-\begin{definition}
-	If $\gamma:[a,b] \rightarrow \bbC$ is a rectifiable path and $f:\{\gamma\} \rightarrow \bbC$ is continuous, then the \emph{line integral of $f$ along $\gamma$} is:
-	\[
-		\int_{a}^{b} f(\gamma(t))\,d\gamma(t).	
-	\]
-	This line integral is also denoted by $\int_{\gamma}^{} f = \int_{\gamma}^{} f(z)\,dz$.
+	A \emph{base} for a topology $\scrT$ on $X$ is a family $\scrB \subseteq \scrT$ that contains a local base for $\scrT$ at every $x \in X$.
 \end{definition}
 
 \begin{example}
-	Let $a \in \bbC$ be arbitrary and consider the path $\gamma:[0,1] \rightarrow \bbC$ given by $\gamma(t) := a + e^{2\pi i n t}$. Let $f:\bbC \setminus \{a\} \rightarrow \bbC$ be given by $f(z) := (z-a)^{-1}$. The line integral of $f$ along $\gamma$ is:
-	\begin{align*}
-		\int_{\gamma}^{} f(z)\,dz
-		&= \int_{0}^{1} f(\gamma(t))\,d\gamma(t) \\
-		&= \int_{0}^{1} e^{-2\pi i n t}\,d\gamma(t).
-	\end{align*}
-	Since $e^{-2\pi i n t}$ is smooth, Theorem~\ref{} gives:
-	\begin{align*}
-		\int_{0}^{1} e^{-2 \pi i n t}\,d\gamma(t)
-		&= \int_{0}^{1} e^{-2 \pi i n t} \gamma'(t)\,dt \\
-		&= \int_{0}^{1} e^{-2 \pi i n t} \left( 2\pi i n e^{2 \pi i  n t} \right)\,dt  \\
-		&= 2\pi i n.
-	\end{align*}
+	If $X$ is a metric space, all open balls centered at $x \in X$ form a local base. The collection of all open balls in $X$ form a  base.
 \end{example}
 
-\begin{lemma}
-	If $\gamma:[a,b] \rightarrow \bbC$ is a rectifiable path and $\varphi:[c,d] \rightarrow [a,b]$ is continuous, non-decreasing, and surjective, then $\gamma \circ \varphi : [c,d] \rightarrow \bbC$ is a rectifiable path and $\{\gamma\} = \{\gamma \circ \varphi\}$.
-\end{lemma}
-{\color{red}
-\begin{proof}
-		
-\end{proof}}
+\begin{proposition}
+	If $\scrT$ is a topology on $X$ and $\scrE \subset \scrT$, then $\scrE$ is a base if and only if every nonempty $U \in \scrT$ is a union of members of $\scrE$.
+\end{proposition}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
 
 \begin{proposition}
-	Let $\gamma:[a,b] \rightarrow \bbC$ and $\sigma:[c,d] \rightarrow \bbC$ be rectifiable paths. Define $\sigma \sim \gamma$ if there exists a function $\varphi:[c,d] \rightarrow [a,b]$ such that $\varphi$ is continuous, strictly increasing, $\varphi(c) = a$ and $\varphi(d) = b$, and $\sigma = \gamma \circ \varphi$. Then $\sim$ is an equivalence relation.
-\end{proposition}
-{\color{red}
-\begin{proof}
-		
-\end{proof}}
-
-\begin{definition}
-	Using the terminology of Proposition~\ref{}, two paths $\gamma$ and $\sigma$ are \emph{equivalent} if $\gamma \sim \sigma$. The function $\varphi$ is called a \emph{change of parameter}. An equivalence class of paths is called a \emph{curve}.
-\end{definition}
-
-\begin{remark}
-	The trace of a curve is the trace of any of its representatives. If $f$ is continuous on the trace of a curve, then the integral over $f$ over the curve is the integral of $f$ over any representative of the curve. A curve is smooth if and only if one of its representatives is smooth. 
-\end{remark}
-
-\begin{lemma}
-	If $G$ is an open set in $\bbC$, $\gamma:[a,b] \rightarrow G$ is a rectifiable path, and $f:G \rightarrow \bbC$ is continuous, then for every $\epsilon > 0$ there is a polygonal path $\Gamma$ in $G$ such that $\Gamma(a) = \gamma(a)$, $\Gamma(b) = \gamma(b)$, and $\left| \int_{\gamma}^{} f - \int_{\Gamma}^{} f \right| < \epsilon$. 
-\end{lemma}
-{\color{red}
-\begin{proof}
-		
-\end{proof}}
-
-\begin{theorem}
-	Let $G \subseteq \bbC$ be open and let $\gamma$ be a rectifiable path in $G$ with initial and end points $\alpha$ and $\beta$ respectively. If $f:G \rightarrow \bbC$ is a continuous function with primitive $F:G \rightarrow \bbC$, then:
-	\[
-		\int_{\gamma}^{}f  = F(\beta)-F(\alpha),
-	\] 
-	(Recall that $F$ is a \emph{primitive} of $f$ when $F' = f$.)
-\end{theorem}
-{\color{red}
-\begin{proof}
-		
-\end{proof}}
-
-\begin{corollary}
-	Let $G \subseteq \bbC$ be open and let $\gamma$ be a closed rectifiable path in $G$. If $f:G \rightarrow \bbC$ is a continuous function with primitive $F:G \rightarrow \bbC$, then $\int_{\gamma}^{} f = 0$.
-\end{corollary}
-
-\section{Winding Numbers and Cauchy's Integral Formula}
-
-\begin{proposition}
-	If $\gamma:[0,1] \rightarrow \bbC$ is a closed rectifiable curve and $a \not\in \{\gamma\}$, then:
-	\[
-		\frac{1}{2\pi i}\int_{\gamma}^{} \frac{dz}{z-a}
-	\] 
-	is an integer.
-\end{proposition}
-{\color{red}
-\begin{proof}
-		
-\end{proof}}
-
-\begin{definition}
-	If $\gamma$ is a closed rectifiable curve in $\bbC$, then for $a \not\in \{\gamma\}$, the \emph{index of $\gamma$} with respect to the point $a$ is:
-	\[
-		n(\gamma : a) := \frac{1}{2\pi i} \int_{\gamma}^{} (z-a)^{-1}dz. 
-	\] 
-\end{definition}
-
-{\color{red} Cauchy's Theorem Stuff\ldots}
-
-\section{Banach-Valued Integration}
-
-\begin{definition}
-	Let $G \subseteq \bbC$ be open and $X$ a Banach space. If $f:G \rightarrow X$, define the \emph{derivative of $f$ at $z_0$} to be:
-	\[
-		f'(z_0) := \lim_{h \rightarrow 0}\frac{f(z_0 + h) - f(z_0)}{h},
-	\] 
-	provided the limit exists. If the derivative of $f$ exists for all $z \in G$, we say that $f$ is differentiable. The function $f$ is called \emph{analytic} if $f$ is continuously differentiable on $G$.
-\end{definition}
-
-\begin{remark}
-	Let $X$ be a Banach space. For any $x \in X$, recall that the \emph{evaluation map} is $\hat{\cdot}:X^\ast \rightarrow \bbF$ given by $\hat{x}(x^\ast) := x^\ast(x)$. We introduce the following notation for convenience:
+	If $\scrE \subset \scrP(X)$, then $\scrE$ is a base for a topology on $X$ if and only if:
 	\mbox{}
 	\begin{itemize}[itemsep=1pt,topsep=3pt]
-		\item For $x^\ast \in X^\ast$, define $\left<\cdot, x^\ast \right>:X \rightarrow \bbF$ by $x \mapsto x^\ast(x)$.
-		\item For $x \in X$, define $\left<x,\ast \right> :X^\ast \rightarrow \bbF$ by $x^\ast \mapsto \hat{x}(x^\ast) = x^\ast (x)$.
+		\item each $x \in X$ is contained in some $V \in \scrE$;
+		\item If $U,V \in \scrE$ and $x \in U \cap V$, there exists $W \in \scrE$ such that $x \in W \subseteq (U \cap V)$.
 	\end{itemize}
-	We call $\left<\cdot,\cdot \right>$ the \emph{canonical evaluation map}.
-\end{remark}
+\end{proposition}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
 
 
 \begin{proposition}
-	Let $G \subseteq \bbC$ be open and $X$ a Banach space. If $f:G \rightarrow X$ is analytic and $x^\ast \in X^\ast$, then $z \mapsto \left<f(z),x^\ast \right>$ is analytic on $G$ and its derivative is $\left<f'(z),x^\ast \right>$.	
+	If $\scrE \subset \scrP(X)$, the topology $\scrT(\scrE)$ consists of $\emptyset$, $X$, and all unions of finite intersections of members of $\scrE$.
+\end{proposition}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{proposition}
+	Let $\scrE \subset \scrP(X)$. The collection of all finite intersections of elements in $\scrE$ form a base for $\scrT(\scrE)$.
+\end{proposition}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+
+\subsection{Vector Topologies and Separation Properties}
+\begin{definition}
+	Suppose $\scrT$ is a topology on an $\bbF$-vector space $X$ such that:
+	\mbox{}
+	\begin{itemize}[itemsep=1pt,topsep=3pt]
+		\item for every $x \in X$, the set $\{x\}$ is closed;
+		\item the vector space operations are continuous with respect to $\scrT$.
+	\end{itemize}
+	Under these conditions, $\scrT$ is called a \emph{vector topology} and $X$ is said to be a \emph{topological vector space} (abbrev. \emph{TVS}).
+\end{definition}
+
+\begin{definition}
+	Let $X$ be a TVS.
+	\mbox{}
+	\begin{enumerate}[label = (\alph*),itemsep=1pt,topsep=3pt]
+		\item A set $C \subset X$ is said to be \emph{convex} if $tC + (1-t)C \subset C$ for every $0 \leq t \leq 1$.
+		\item A set $B \subset X$ is said to be \emph{balanced} if $\alpha B \subset B$ for every $\alpha \in \bbF$ with $|\alpha| \leq 1$
+	\end{enumerate}
+\end{definition}
+
+\begin{proposition}\label{prop:translation-invariant-top}
+	Let $X$ be a TVS.
+	\mbox{}
+	\begin{enumerate}[label = (\alph*),itemsep=1pt,topsep=3pt]
+		\item The \textit{translation operator} $T_a:X \rightarrow X$ given by $T_a(x) = a + x$ is a homeomorphism.
+		\item The \textit{multiplication operator} $M_\lambda:X \rightarrow X$ given by $M_\lambda(x) = \lambda x$ is a homeomorphism.
+	\end{enumerate}
 \end{proposition}
 	\begin{proof}
-		As $z\mapsto \left<f(z),x^\ast \right>$ is the composition of continuous maps, it is surely continuous. If such a function is denoted by $g$, then for any $z_0 \in G$ we have:
-		\begin{align*}
-			g'(z_0)
-			&= \lim_{h \rightarrow 0} \frac{g(z_0 + h) - g(z_0)}{h} \\
-			&= \lim_{h \rightarrow 0} \frac{\left<f(z_0 + h),x^\ast \right> - \left<f(z_0),x^\ast \right>}{h} \\
-			&= \lim_{h \rightarrow 0}\left<\frac{f(z_0 + h) - f(z_0)}{h},x^\ast \right> \\
-			&= \left< \lim_{h \rightarrow 0}\frac{f(z_0 + h) - f(z_0)}{h} , x^\ast\right> \\
-			&= \left<f'(z_0),x^\ast \right>.
-		\end{align*}
-		Since $g'(z_0)$ exists for all $z_0 \in G$, $g$ is differentiable. Since $g'$ is the composition of continous maps, it is continuous. Thus $z \mapsto \left<f(z), x^\ast \right>$ is analytic. 
+		The continuity and bijectivity of $T_a$ and $M_\lambda$ follow from the vector space axioms. Their inverses, $T_{-a}$ and $M_{1/\lambda}$, are also continuous due to the vector space axioms.
 	\end{proof}
 
+\begin{remark}
+A consequence of Proposition~\ref{prop:translation-invariant-top} is that every vector topology is \textit{translation-invariant}; i.e., a set $E \subset X$ is open if and only if each of its translates $a + E$ is open. As such, any vector topology is completely determined by any of its local bases. The following proposition illustrates this. 
+\end{remark}
+
 \begin{proposition}
-	Let $G \subseteq \bbC$ be open and $X$ a Banach space. If $f:G \rightarrow X$ is a function such that $z \mapsto \left<f(z),x^\ast \right>$ is analytic for each $x^\ast \in X^\ast$, then $f$ is analytic.
+	Let $\scrT$ be a vector topology on $X$. If $\scrB$ is a local base at $0$, then every open set of $X$ can be written as a union of translates of members of $\scrB$.
 \end{proposition}
+	{\color{red}
 	\begin{proof}
-		Since $G \subseteq \bbC$ is open, choose $r > 0$ such that $\overline{B}(z,r) \subseteq G$. Let $0 < \delta < \frac{r}{2}$, and let $s,t$ satisfy $0 < |s|,|t| < \delta$. Fix $x^\ast \in X^\ast$ with $\lnorm x^\ast \rnorm \leq 1$ and let $g:= \left<f(\cdot),x^\ast \right>$. Since $z,z-s,z-t \in B^\circ(z,r)$, we can apply Cauchy's Integral Formula to $g(z)$, $g(z-s)$, and $g(z-t)$ (respectively). With this, observe that:
-		\begin{align*}
-			\left| \frac{g(z+s) - g(z)}{s} - \frac{g(z+t) - g(z)}{t} \right| 
-			&= \left| \frac{1}{2\pi i} \int_{\partial \overline{B}(z,r)}^{} \frac{g(w)(s-t)}{(w-z)(w-z-s)(w-z-t)}\,dw \right|  \\
-			&\leq \frac{1}{2 \pi} \int_{\partial \overline{B}(z,r)}^{} \frac{|g(w)| |s-t|}{|w-z||w-z-s||w-z-t|}\,dw 
-		\end{align*}
-		Note that $|s - t| \leq 2\delta$ and $|w-z||w-z-s||w-z-t| \geq \frac{r^3}{8}$. Hence:
-		\begin{align*}
-			\left| \frac{g(z+s) - g(z)}{s} - \frac{g(z+t) - g(z)}{t} \right| 
-			&\leq \frac{8\delta}{\pi r^3} \int_{\partial \overline{B}(z,r)}^{} |g(w)|\,dw \\
-			&\leq c \delta \sup_{w \in \partial \overline{B}(z,r)} |g(w)| \\
-			&= c\delta \sup_{w \in \partial \overline{B}(z,r)}|\left<f(w),x^\ast \right>| \\
-		\end{align*}
-		Note that $\left<f(w),\cdot \right>:X^\ast \rightarrow \bbC$ is continuous for all $x^\ast \in X^\ast$. Hence $|\left<f(w),x^\ast \right>| = |x^\ast(f(w))| \leq \lnorm x^\ast \rnorm \lnorm f(w) \rnorm \leq \lnorm f(w) \rnorm$. The above inequality can be written as:
+			
+	\end{proof}}
+
+\begin{definition}
+	If $X$ is a TVS, then a (\emph{canonical}) \emph{local base} is a local base at $0$
+\end{definition}
+
+\begin{lemma}\label{lemma:symmetric-neighborhood}
+	Let $X$ be a TVS. If $W$ is a neighborhood of $0$ in $X$, then there is a neighborhood $U$ of $0$ such that $U = -U$ and $U + U \subset W$.
+\end{lemma}
+	\begin{proof}
+		Let $P:X \times X \rightarrow X$ denote addition. Since addition is continuous, it is continuous at $0$. Hence $P^{-1}(W)$ is a neighborhood of $(0,0)$. In particular, there exists open sets $V_1$ and $V_2$ of $X$ such that $(0,0) \in V_1 \times V_2 \subseteq P^{-1}(W)$.  Now define $U := V_1 \cap V_2 \cap (-V_1) \cap (-V_2)$. This is an open set of $X$ containing zero which is symmetric and contained in both $V_1$ and $V_2$. Thus:
 		\[
-			\left| \left<\frac{f(z+s) - f(z)}{s} - \frac{f(z+t) - f(z)}{t}, x^\ast \right> \right| \leq c\delta \sup_{w \in \partial \overline{B}(z,r)}\lnorm f(w) \rnorm.
+			U+U = P(U \times U) \subseteq P(V_1 \times V_2) \subseteq W. \qedhere
 		\] 
-		Since the right-hand side is independent of $x^\ast \in X^\ast$, we have:
+	\end{proof}
+
+\begin{lemma}\label{lemma:add-disjoint}
+	Let $X$ be a TVS. Suppose $K$ and $C$ are subsets of $X$ where $K$ is compact, $C$ is closed, and $K \cap C = \emptyset$. Then $0$ has a neighborhood $V$ such that:
+	\[
+		(K + V) \cap (C+V) = \emptyset.
+	\] 
+\end{lemma}
+	\begin{proof}
+		Suppose $x \in K$. Then $x \not\in C$, implying that $C^c$ is a neighborhood of $x$. By Proposition~\ref{prop:translation-invariant-top}, the translation $C^c - x$ is a neighborhood of $0$, so by Lemma~\ref{lemma:symmetric-neighborhood} we can find a symmetric neighborhood $V_x$ of $0$ such that:
 		\[
-			\sup_{\lnorm x^\ast \rnorm \leq 1}\left| \left<\frac{f(z+s) - f(z)}{s} - \frac{f(z+t) - f(z)}{t}, x^\ast \right> \right| \leq c\delta \sup_{w \in \partial \overline{B}(z,r)}\lnorm f(w) \rnorm.
+			V_x + V_x + V_x \subset C^c - x.
 		\] 
-		By a corollary of the Hahn-Banach Theorem, this gives:
+		This can be rewritten as:
 		\[
-			\lnorm \frac{f(z+s) - f(z)}{s} - \frac{f(z+t) - f(z)}{t} \rnorm \leq c\delta \sup_{w \in \partial \overline{B}(z,r)}\lnorm f(w) \rnorm.
+			x + V_x + V_x + V_x \subset C^c.
+		\] 
+		Claim: $(x+V_x + V_x) \cap (V_x + C) = \emptyset$. Indeed, if $z \in (x + V_x + V_x) \cap (V_x + C)$, then $z = x+v_1+v_2$ and $z = v_3 + c$ for $v_1,v_2,v_3 \in V_x$ and $c \in C$. Equating the two yields $x+v_1+v_2 - v_3 = c$, which is a contradiction as we showed $(x + V_x + V_x + V_x) \cap C = \emptyset$.
+
+	Since $x + V_x$ is a neighborhood of $x$, we can cover $K$ as follows:
+		\[
+			K \subset \bigcup_{x \in K}(x +V_x).
 		\]
-		Given any $\epsilon>0$, choose $0 < \delta < \frac{r}{2}$ such that $\delta \leq \frac{c}{\sup_{w \in \partial \overline{B}(z,r)}\lnorm f(w) \rnorm}$. If $0 < |s|,|t| < \delta$, then $\lnorm \frac{f(z+s) - f(z)}{s} - \frac{f(z+t) - f(z)}{t} \rnorm < \epsilon$. Since $X$ is complete, by the Cauchy Criterion for limits $f'(z) = \lim_{h \rightarrow 0}\frac{f(z+h) - f(z)}{h} = 0$. Since $z \in G$ was arbitrary, $f$ is analytic.
+		Since $K$ is compact, there are finitely many points $x_1,\ldots ,x_n$ in $K$ such that:
+		\[
+			K \subset (x_1 = V_{x_1}) \cup \ldots \cup (x_n + V_{x_n}).
+		\]
+		Define $V:= V_{x_1} \cap \ldots \cap V_{x_n}$. Then:
+		\[
+			K+V \subset \bigcup_{i = 1}^n (x_i + V_{x_i} = V) \subset \bigcup_{i = 1}^n (x_i + V_{x_i} + V_{x_i}).
+		\] 
+		By our claim, no term in the last union intersects $C+V$, establishing the proof.
 	\end{proof}
 
 \begin{theorem}
-	Let $G \subseteq \bbC$ be open and $X$ a Banach space. Let $\gamma$ be a rectifiable curve in $G$ and $f$ a continuous function defined in a neighborhood of $\{\gamma\}$ with values in $X$. There exists a unique $I \in X$ such that, for every $\epsilon > 0$, there exists $\delta > 0$ with the following property: if $\{t_0 < t_1 < \ldots < t_m\}$ is a partition of $[0,1]$ with $\max \{t_k - t_{k-1} : 1 \leq k \leq m\} < \delta$, then for every choice of points $x_k \in [t_{k-1},t_k]$ we have:
-	\[
-	\lnorm I - \sum_{k=1}^{m} f(\gamma(x_j))(\gamma(t_j) - \gamma(t_{k-1}) \rnorm < \epsilon.
-	\] 
+	Let $X$ be a TVS. Suppose $K$ and $C$ are subsets of $X$ where $K$ is compact, $C$ is closed, and $K \cap C = \emptyset$. There exists disjoint open sets that contain $K$ and $C$, respectively.
 \end{theorem}
-{\color{red}
-\begin{proof}
-		
-\end{proof}}
+	\begin{proof}
+		From Lemma~\ref{lemma:add-disjoint}, note that $K+V$ is a union of translates $x+V$ of $V$. Thus $K+V$ is an open set that contains $K$. Similarly, as $C$ is the union of translates $x + C$, it is an open set containing $C$.
+	\end{proof}
+
+\begin{corollary}
+	If $X$ is a TVS, and $\scrB$ is a local base for $X$, then every member of $\scrB$ contains the closure of some member of $\scrB$.
+\end{corollary}
+	\begin{proof}
+		Let $B \in \scrB$. Since $\{0\}$ is compact and $X \setminus B$ is closed, Lemma~\ref{lemma:add-disjoint} says there exists a neighborhood $V$ of $0$ such that:
+		\[
+			(\{0\} + V) \cap (X \setminus B) = \emptyset.
+		\] 
+		This simpifies to:
+		\[
+			V \cap (X \setminus B) = \emptyset.
+		\] 
+		It is a general fact that an open set which is disjoint from a set is also disjoint from its closure. Hence:
+		\[
+			\cl(V) \cap (X \setminus B) = \emptyset.
+		\] 
+		This implies:
+		\[
+			\cl(V) \subset B.
+		\] 
+		Since $V$ is a neighborhood of $0$ and $\scrB$ is a local base, we can find a $B' \in \scrB$ such that $B' \subset V$. Hence $\cl(B') \subset \cl(V) \subset B$, establishing the claim.
+	\end{proof}
+
+\begin{corollary}
+	Every TVS is a Hausdorff space.
+\end{corollary}
+	\begin{proof}
+		Apply Lemma~\ref{lemma:add-disjoint} to a pair of distinct points in the place of $K$ and $C$. 
+	\end{proof}
+
+
+\subsection{Local Convexity}
 
 \begin{definition}
-	The element $I \in X$ established in Theorem~\ref{} is called the \emph{line integral of $f$ along $\gamma$} and is denoted by:
-	\[
-		\int_{0}^{1} f(\gamma(t))\,d\gamma(t).
-	\] 
-	This line integral is also denoted by $\int_{\gamma}^{} f = \int_{\gamma}^{} f(z)\,dz$.
+	Let $X$ be a TVS and $\scrT$ its vector topology.
+	\mbox{}
+	\begin{enumerate}[label = (\alph*),itemsep=1pt,topsep=3pt]
+		\item $X$ is \emph{locally convex} if there is a local base $\scrB$ whose members are convex.
+		\item $X$ is a \emph{Fr\'echet space} if $X$ is locally convex and its topology $T$ is induced by a complete invariant metric.
+	\end{enumerate}
+\end{definition}
+
+\begin{definition}
+	A \emph{seminorm} on an $\bbF$-vector space is a function $p:X \rightarrow \bbR$ such that:
+	\mbox{}
+	\begin{itemize}[itemsep=1pt,topsep=3pt]
+		\item $p(x+y) \leq p(x) + p(y)$;
+		\item $p(\alpha x ) = |\alpha| p(x)$
+	\end{itemize}
+	for all $x,y \in X$ and $\alpha \in \bbF$.
 \end{definition}
 
 \begin{proposition}
-	Let $G \subseteq \bbC$ be open and $\gamma$ a rectifiable curve in $G$ Suppose $f$ is a continuous function defined in a neighborhood of $\{\gamma\}$ with values in $X$. For every $x^\ast \in X^\ast$, we have:
+	Suppose $p$ is a seminorm on an $\bbF$-vector space $X$.
+	\mbox{}
+	\begin{enumerate}[label = (\alph*),itemsep=1pt,topsep=3pt]
+		\item $p(0)=0$.
+		\item $|p(x)-p(y)| \leq p(x-y)$.
+		\item $p(x) \geq 0$.
+		\item $\{x:p(x) = 0\}$ is a  subspace of $X$.
+	\end{enumerate}
+\end{proposition}
+	{\color{red}
+	\begin{proof}
+		
+	\end{proof}}
+
+\begin{definition}
+	A family $\scrP$ of seminorms on an $\bbF$-vector space $X$ is called \emph{separating} if each $x\neq 0$ corresponds to at least one $p \in \scrP$ with $p(x)\neq \emptyset $.
+\end{definition}
+
+\begin{definition}
+	Let $X$ be a $\bbF$-vector space.
+	\mbox{}
+	\begin{enumerate}[label = (\alph*),itemsep=1pt,topsep=3pt]
+		\item A convex set $A \subset X$ is \emph{absorbing} if for every $x \in X$, there exists a scalar $t > 0$ (possibly depending on $x$) such that $x \in tA$.
+		\item If $A$ is an absorbing set, the \emph{Minkowski functional} of $A$ is a function $\mu_A:X \rightarrow \bbF$ defined by:			\[
+			\mu_A(x) := \inf \{t : t^{-1}x \in A\}
+		\] 
+	\end{enumerate}
+\end{definition}
+
+\begin{proposition}
+	Suppose $p$ is a seminorm on an $\bbF$-vector space $X$. The set $B := \{x : p(x) < 1\}$ is convex, balanced, absorbing, and $p = \mu_b$.
+\end{proposition}
+	\begin{proof}
+		For any $x \in X$ and $\alpha \in \bbF$ we have:
+		\begin{align*}
+			p(\alpha x) 
+			& = |\alpha|p(x) \\
+			&\leq p(x) \\ 
+			& < 1.
+		\end{align*}
+		Thus $B$ is balanced. For any $x,y \in X$ and $0 < t < 1$ we have:
+		\begin{align*}
+			p(tx + (1-t)y)
+			& \leq p(tx) + p((1-t)y) \\
+			&= tp(x) + (1-t)p(y) \\
+			&\leq t + (1-t)  \\
+			&= 1.
+		\end{align*}
+		Thus $B$ is convex. If $x \in X$ and $s > p(x)$, we have:
+		\begin{align*}
+			p(s^{-1}x)
+			&= s^{-1}p(x)\\
+			&< 1.
+		\end{align*}
+		Thus $s^{-1}x \in B$, hence $B$ is absorbing. We will now show that $p = \mu_B$. Let $x \in X$ and $s \in \bbF$ such that $p(x) < s$. Then $p(s^{-1}x) < 1$, implying that $s \in \{t : t^{-1}x \in B\}$. This means $\mu_B(x) \leq s$, and taking the infimum over all $s$ such that $p(x) < s$ gives $\mu_B(x) \leq p(x)$. Conversely, let $x \in X$ and $r \in \bbF$ such that $0 < r \leq p(x)$. Then $1 \leq p(r^{-1}x)$, implying that $r \not\in \{t : t^{-1} x \in B\}$. We've established the inclusion $\{t:t^{-1}x \in B\} \subseteq (p(x),\infty)$, and taking the infimum of both sides gives $p(x) \leq \mu_B(x)$. Thus $p = \mu_B$.
+	\end{proof}
+
+\begin{theorem}
+	Suppose $A$ is a convex absorbing set in a vector space $X$. 
+	\mbox{}
+	\begin{enumerate}[label = (\alph*),itemsep=1pt,topsep=3pt]
+		\item $\mu_A(x+y) \leq \mu_A(x) + \mu_A(y)$.
+		\item $\mu_A(tx) = t \mu_A(x)$ if $t \geq 0$.
+		\item $\mu_A$ is a seminorm if $A$ is balanced.
+		\item If $B = \{x : \mu_A(x) < 1\}$ and $C = \{x : \mu_A(x) \leq 1\}$, then $B \subset A \subset C$ and $\mu_B = \mu_A = \mu_C$.
+	\end{enumerate}
+\end{theorem}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{theorem}
+	Let $X$ be a TVS. Suppose $\scrB$ is a convex balanced local base in $X$.
+	\mbox{}
+	\begin{enumerate}[label = (\alph*),itemsep=1pt,topsep=3pt]
+		\item For every $V \in \scrB$, we have $V = \{x \in X : \mu_V(x) < 1\}$.
+		\item $\{\mu_V : V \in \scrB\}$ is a separating family of continuous seminorms.
+	\end{enumerate}
+\end{theorem}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{theorem}\label{thm:137}
+	Suppose $\scrP$ is a separating family of seminorms on a vector space $X$. Associate to each $p \in \scrP$ and to each $n \in \bbN$ the set:
 	\[
-		\left<\int_{\gamma}^{} f,x^\ast \right> = \int_{\gamma}^{} \left<f(\cdot), x^\ast \right>.
+		V(p,n) := \left\{ x:p(x) < \frac{1}{n} \right\}.
 	\] 
+	Let $\scrB$ be the collection of all finite intersections of the sets $V(p,n)$, and let $\scrB'$ be the subset of $\scrB$ only containing neighborhoods of $0$. Then $\cB'$ is a convex balanced local base for a topology $\scrT$ on $X$ such that:
+	\mbox{}
+	\begin{itemize}[itemsep=1pt,topsep=3pt]
+		\item every $p \in \scrP$ is continuous;
+		\item a set $E \subset X$ is bounded if and only if every $p \in \scrP$ is bounded on $E$.
+	\end{itemize}
+\end{theorem}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{theorem}
+	Let $X$ be a TVS. Suppose:
+	\mbox{}
+	\begin{itemize}[itemsep=1pt,topsep=3pt]
+		\item $\scrB$ is a convex balanced local base in $X$;
+		\item $\scrP$ is a separating family of seminorms on $X$.
+	\end{itemize}
+	Let $\scrT_1$ be the topology associated with $\scrB$. Let $\scrT_2$ be the topology associated to the convex balanced local base constructed using $\scrP$ as per Theorem~\ref{thm:137}. Then $\scrT_1 = \scrT_2$.
+\end{theorem}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\iffalse
+\begin{remark}
+	Theorem~\ref{}, ~\ref{}, and ~\ref{} show that seminorms and local convexity are closely related. Theorem~\ref{} says that any convex balanced local base in $X$ induces a separating family of continuous seminorms. Converserly, Theorem~\ref{} says that any seperating family of seminorms gives rise to a convex balanced local base making every seminorm continuous. Theorem~\ref{} says that the topologies induced by these two separate constructions are identical, hence an equivalent definition for a locally convex TVS is one which has a separating family of seminorms. 
+\end{remark}
+\fi
+
+\section{Nets}
+
+\subsection{Motivation}
+
+\begin{theorem}
+	Let $X$ be a topological space and $A \subseteq X$. If $\{x_n\}_{n = 1}^\infty$ is a sequence converging to some $x_0 \in X$, then $x_0 \in \cl(A)$. The converse holds if $X$ is metrizable.
+\end{theorem}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{remark}
+	The previous theorem asserts that:
+	\[
+		\cl(A) = \{x \in X : \text{ some sequence in $A$ converges to $X$ }\}.
+	\] 
+	Thus, knowing all convergent sequences and their limits determines the closures of every subset. This determined all the closed sets, and hets determines the topology on $X$. This is a really nice property, but fails in general if $X$ is not metrizable.
+\end{remark}
+
+\begin{theorem}
+	Let $\Omega$ be an infinite set. The weak topology and norm topology of $\ell^1(\Omega)$ have the same convergent sequences.
+\end{theorem}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+This result is devestating. Luckily, there is a generalization of sequences that will still allow us to characterize topological spaces.
+
+\subsection{Definition \& Examples}
+
+\begin{definition}
+	A \emph{directed set} is a partially ordered set $(I,\leq)$ in which every finite subset has an upperbound; i.e., for any $i,j \in I$ there exists $k \in I$ with $i \leq k$ and $j \leq k$.
+\end{definition}
+
+\begin{example}
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep=1pt,topsep=3pt]
+		\item The set of natural numbers $\bfN$ is a directed set.
+		\item The set $\scrN$ of all neighborhoods of a point $x \in X$ directed by reverse inclusion is a directed set.
+		\item The cartesian product of two directed sets is also a directed set.
+	\end{enumerate}
+\end{example}
+
+\begin{definition}
+	Let $I$ be a directed set. A \emph{net} in $X$ is a map  $I \rightarrow X$ given by $\alpha \mapsto x_\alpha$. The mapping is typically denoted by $\left<x_\alpha \right>_{\alpha \in I}$ or $\left<x_\alpha \right>$ if the context is clear.
+\end{definition}
+
+\begin{definition}
+	Let $X$ be a topological space, $E$ a subset of $X$, and $\left<x_\alpha \right>_{\alpha \in I}$ a net in $X$.
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep=1pt,topsep=3pt]
+		\item $\left<x_\alpha \right>$ is \emph{eventually} in $E$ if there exists $A \in I$ such that $x_\alpha \in E$ for every $\alpha \geq A$.
+		\item A point $x \in X$ is a \emph{limit} of $\left<x_\alpha \right>$ if for every neighborhood $U$ of $x$, $\left<x_\alpha \right>$ is eventually in $U$. We say that $\left<x_\alpha \right>$ \emph{converges} to $x$ and write $x_\alpha \rightarrow x$.
+	\end{enumerate}
+\end{definition}
+
+\begin{example}
+	If $I = \bfN$, then $x \in X$ is a limit of $\left<x_n \right>$ if, for every neighborhood $U$ of $x$, $\left<x_n \right>$ is eventually in $U$. Unravelling further, $\left<x_n \right>$ is eventually in $U$ if there exists $N \in \bfN$ such that $x_n \in U$ for all $n \geq N$. This is precisely the definition of sequence convergence.
+\end{example}
+
+\begin{definition}
+	Let $X$ be a topological space, $E$ a subset of $X$, and $\left<x_\alpha \right>_{\alpha \in I}$ a net in $X$.
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep=1pt,topsep=3pt]
+		\item $\left<x_\alpha \right>$ is \emph{frequently} in $E$ if for every $\alpha \in I$, there exists $\beta \geq \alpha$ such that $x_\beta \in E$.
+		\item A point $x \in X$ is a \emph{cluster point} of $\left<x_\alpha \right>$ if for every neighborhood $U$ of $x$, $\left<x_\alpha \right>$ is frequently in $U$.
+	\end{enumerate}
+\end{definition}
+
+\begin{proposition}
+	Let $X$ be a topological space and $E$ a subset of $X$. If $\left<x_\alpha \right>_{\alpha \in I}$ is eventually in $E$, then $\left<x_\alpha \right>_{\alpha \in I}$ is frequently in $E$.
+\end{proposition}
+	\begin{proof}
+		Let $\alpha_0 \in I$. Since $\left<x_\alpha \right>$ is eventually in $E$, there exists $A \in I$ such that $x_\alpha \in E$ for all $\alpha \geq A$. Since $I$ is a directed set, there exists $k \in I$ such that $\alpha_0 \leq k$ and $\alpha \leq k$. Hence $x_k \in E$, so $\left<x_\alpha \right>$ is frequently in $E$.
+	\end{proof}
+
+\begin{proposition}\label{prop:net-lim-pt}
+	Let $X$ be a topological space, $E$ a subset of $X$, and $x \in X$. Then $x$ is a limit point of $E$ (i.e., $E \cap (U \setminus \{x\}) \neq \emptyset$ for every neighborhood $U$ of $x$) if and only if there is a net in $E \setminus \{x\}$ that converges to $x$.
+\end{proposition}
+	\begin{proof}
+		Let $x$ be a limit point of $E$. Let $\scrN$ be the collection of neighborhoods of $x$ directed by reverse inclusion. Define a net $\left<x_U \right>_{U \in \scrN}$ as follows: for each $U \in \scrN$ pick $x_U \in E \cap (U \setminus \{x\}) \neq \emptyset$. It remains to show that $\left<x_U \right>_{U \in \scrN}$ converges to $x$. Let $V$ be a neighborhood of $x$. If $U \subseteq V$ (i.e., $U \geq V$), then:
+		\[
+			x_U \in E \cap (U \setminus \{x\}) \subseteq E \cap (V \setminus \{x\}) \subseteq V.
+		\]
+		Thus $x_U \rightarrow x$ and $\left<X_U \right>_{U \in \scrN} \subseteq E \setminus \{ x\}$.
+
+		Conversely, if $\left<x_\alpha \right>_{\alpha \in I} \subset E m\setminus \{x\}$ and $x_\alpha \rightarrow x$, then for each neighborhood $U$ of $x$ there exists $A \in I$ with $x_A \in U$. Hence $E \cap (U \setminus \{x\})$ is nonempty for every neighborhood $U$ of $x$, so $x$ is a limit point of $E$.
+	\end{proof}
+
+\begin{proposition}\label{prop:net-cl}
+	If $X$ is a topological space, $E$ is a subset of $X$, and $x \in X$, then $x \in \cl(E)$ if and only if there is a net in $E$ converging to $x$.
+\end{proposition}
+	\begin{proof}
+		The forward direction follows similarly to the forward direction of Proposition~\ref{prop:net-lim-pt}. Conversely, if $\left<x_\alpha \right> \subset E$ and $x_\alpha \rightarrow x$, then for every neighborhood $U$ of $x$ there exists $A \in I$ such that $x_A \in U$. Hence $E \cap U \neq \emptyset$ for every neighborhood $U$ of $x$, hence $x \in \cl(E)$.
+	\end{proof}
+
+\begin{proposition}\label{prop:net-cont}
+	If $X$ and $Y$ are topological spaces and $f:X \rightarrow Y$, then $f$ is continuous at $x \in X$ if and only if for every net $\left<x_\alpha \right>$ converging to $x$, $\left<f(x_\alpha) \right>$ converges to $f(x)$. 
+\end{proposition}
+	\begin{proof}
+		Suppose $f$ is continuous at $x$. Let $V$ be a neighborhood of $f(x)$. Then $x$ is a neighborhood of $f^{-1}(V)$. If $\left<x_\alpha \right>_{\alpha \in I}$ is a net converging to $x$, then $\left<x_\alpha \right>_{\alpha \in I}$ is eventually in $f^{-1}(V)$. Hence there exists some $A \in I$ such that for all $\alpha \geq A$, we have $x_\alpha \in f^{-1}(V)$. In particular, $f(x_\alpha) \in V$, and so $\left<f(x_\alpha) \right>_{\alpha \in I}$ is eventually in $V$. Since $V$ was an arbitrary neighborhood of $f(x)$, the net $\left<f(x_\alpha) \right>_{\alpha \in I}$ converges to $f(x)$.
+
+		Conversely, suppose $f$ is not continuous at $x$. Then there is a neighborhood $V$ of $f(x)$ such that $f^{-1}(V)$ is not a neighborhood of $x$. If $f^{-1}(V)$ is not a neighborhood of $x$, then $x \not\in f^{-1}(V)^o$, which means $x \in (f^{-1}(V)^o)^c = \cl(f^{-1}(V^c))$ Hence by Proposition~\ref{prop:net-cl}, there is a net $\left<x_\alpha \right>$ in $f^{-1}(V^c)$ converging to $x$. Hence each $f(x_\alpha) \in V^c$, or equivalently $f(x_\alpha) \not\in V$. Thus $f(x_\alpha) \not\rightarrow f(x)$.	
+	\end{proof}
+
+\subsection{Subnets}
+
+\begin{definition}
+	Let $I$ be a directed set. A subset $J \subseteq I$ is \emph{cofinal} if for each $\alpha \in I$, there exists $\beta \in J$ such that $\alpha \leq \beta$.
+\end{definition}
+
+\begin{proposition}
+	If $I$ is a directed set and $J$ is cofinal in $I$, then $J$ is a directed set.
+\end{proposition}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{definition}
+	Let $X$ be a topological space, $\left<x_\alpha \right>: I \rightarrow X$ a net, and $J$ a directed set. The composition $J \xrightarrow{\phantom{\langle}f\phantom{\rangle}} I \xrightarrow{\left<x_\alpha \right>} X$ is called a \emph{subnet}, denoted by $\left<y_\beta \right>_{\beta \in J}$, if $f$ satisfies the following:
+	\mbox{}
+	\begin{itemize}[itemsep=1pt,topsep=3pt]
+		\item for every $\alpha \in I$, there exists $\beta_0 \in J$ such that $f(\beta) \geq \alpha$ whenever $\beta \geq \beta_0$;
+		\item $y_\beta = x_{f(\beta)}$.
+	\end{itemize}
+\end{definition}
+
+\begin{proposition}
+	If $X$ be a topological space and $\left< x_\alpha\right>_{\alpha \in I}$ is a net in $X$, then $x \in X$ is a cluster point if and only if $\left<x_\alpha \right>$ has a subnet convering to $x$.
+\end{proposition}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{theorem}
+	A topological space $X$ is Hausdorff if and only if every net in $X$ converges to at most one point. 
+\end{theorem}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{theorem}
+	Let $X$ be a topological space. Then $X$ is compact if and only if every net admits a convergent subnet.
+\end{theorem}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+
+
+
+
+
+
+
+
+\section{Weak Topologies}
+
+\subsection{Topologies Induced by a Family of Sets}
+
+\begin{definition}
+	Let $\scrT_1$ and $\scrT_2$ be two topologies on a set $X$. If $\scrT_1 \subset \scrT_2$ (that is, every set open in $\scrT_1$ is open in $\scrT_2$), then we say $\scrT_1$ is \emph{weaker} than $\scrT_2$, or that $\scrT_2$ is \emph{stronger} than $\scrT_1$.
+\end{definition}
+
+\iffalse
+\begin{proposition}
+	Let $T_1$ and $T_2$ be topologies on a set $X$. Suppose $T_1 \subset T_2$, $T_1$ is Hausdorff, and $T_2$ is compact. Then $T_1 = T_2$.
+\end{proposition}
+	\begin{proof}
+		Let $F \subset X$ be $T_2$-closed. Since $X$ is $T_2$-compact, and since every closed subset of a compact set is compact, we have that $F$ is $T_2$-compact. Since $T_1 \subset T_2$, every $T_1$-open cover of $F$ is also a $T_2$-open cover. Hence $F$ is $T_1$-compact. Since $T_1$ is Hausdorff, every compact set must be closed; i.e., $F$ is $T_1$-closed. This establishes the inclusion $T_2 \subset T_1$, completing claim.
+	\end{proof}
+\fi
+
+\begin{definition}
+	Let $X$ be a set and $\{f_\alpha:X \rightarrow Y_\alpha\}_{\alpha \in I}$ be a collection of maps into some topological spaces $Y_\alpha$. The topology generated by $\{f_\alpha^{-1}(U_\alpha) : \alpha \in I, U_\alpha \text{ open in }Y_\alpha\}$ is called the \emph{initial topology} on $X$ generated by $\{f_\alpha\}_{\alpha \in I}$.
+\end{definition}
+
+\begin{proposition}
+	The initial topology generated by $\{f_\alpha\}_{\alpha \in I}$ is the weakest topology making all the $f_\alpha$ continuous.
+\end{proposition}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{example}
+	Let $X$ be a set and $Y$ a topological space. The \emph{topology of pointwise convergence} on $Y^X$ is the initial topology generated by $\{\ev_x : x \in X\}$, where $ev_x:Y^X \rightarrow Y$ is defined by $\ev_x(f) = f(x)$. 
+\end{example}
+
+\begin{example}
+	If $\{X_\alpha\}_{\alpha \in I}$ is a family of topological spaces, the \emph{product topology} on $\prod_{\alpha \in I}X_\alpha$ is the initial topology generated by $\{\pi_\alpha\}_{\alpha \in I}$, where each $\pi_j$ is the projection onto $X_j$. Note that each tuple $(x_\alpha)_{\alpha \in I}$ can be regarded as a function $f:I \rightarrow \bigcup_{\alpha \in I}X_\alpha$ with $f(\alpha) = x_\alpha$ for each $\alpha \in I$. In particular, $\pi_j((x_\alpha)_{\alpha \in I}) = x_j = f(j) = \ev_j(f)$. Hence the product topology is the topology of pointwise convergnece.
+\end{example}
+
+\begin{proposition}
+	If $X$ has the initial topology generated by a family $\scrF$ of functions, then $\left<x_\alpha \right>_{\alpha \in I}$ converges to $x \in X$ if and only if $\left<f(x_\alpha) \right>$ converges to $f(x)$ for all $f \in \scrF$.
 \end{proposition}
 
-\begin{theorem}[Cauchy's Theorem]
-	If $X$ is a Banach space, $G$ is an open subset of $\bbC$, $f:G \rightarrow X$ is an analytic function, and $\gamma_1,\ldots ,\gamma_m$ are closed rectifiable curves in $G$ such that $\sum_{j=1}^{m} n(\gamma_j ; a) = 0$ for all $a \in \bbC \setminus G$, then $\sum_{j=1}^{m}  \int_{\gamma_j}^{} f = 0$.
-\end{theorem}
 
-\begin{theorem}[Cauchy's Integral Formula]
-	If $X$ is a Banach space, $G$ is an open subset of $\bbC$, $f:G \rightarrow X$ is analytic, $\gamma$ is a closed rectifiable curve in $G$ such that $n(\gamma;a) = 0$ for every $a \in \bbC \setminus G$, and $\lambda \in G \setminus\{\gamma\}$, then for every integer $k \geq 0$:
+
+
+
+
+\begin{definition}
+	A family of maps $\scrF$ on a set $X$ is called \emph{separating} if for all $x,y \in X$ with $x \neq y$, there exists a function $f \in \scrF$ such that $f(x) \neq f(y)$.
+\end{definition}
+
+\begin{proposition}
+	If $\{f_\alpha:X \rightarrow Y_\alpha\}_\alpha$ is a separating family of maps, where $X$ is a set and each $Y_\alpha$ is a Hausdorff space, then the initial topology on $X$ generated by $\{f_\alpha\}_\alpha$ is Hausdorff.
+\end{proposition}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+
+\iffalse
+\begin{lemma}
+	Suppose $f,f_1,f_2,\ldots ,f_n$ are linear functionals on an $\bbF$-vector space $X$. Let $N:= \{x \in X : f_1(x) = f_2(x) = \ldots  = f_n(x) = 0\}$. The following are equivalent:
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep=1pt,topsep=3pt]
+		\item There are scalars $\alpha_1,\ldots ,\alpha_n \in \bbF$ such that $f = \alpha_1 f_1 + \ldots \alpha_n f_n$.
+		\item There exists $0 \leq \gamma < \infty$ such that $|f(x)| \leq \gamma \max \{|f_i(x)| : 1 \leq i \leq n\}$.
+		\item $f(x) = 0$ for every $x \in N$.
+	\end{enumerate}
+\end{lemma}
+	\begin{proof}
+		For (1) implies (2), take $\gamma := \max \{\alpha_i : 1 \leq i \leq n\}$. The result then follows using the homogeneity of the absolute value. For (2) implies (3), note that the right-hand side of the inequality must equal to zero, hence $f(x) = 0$ for every $x \in N$. For (3) implies (2), define $\pi:X \rightarrow \bbF^n$ by $\pi(x) := \bigl( f_1(x),\ldots ,f_n(x) \bigr)$. Define a map $\lambda:\pi(X) \rightarrow \bbF$ by $\lambda(\pi(x)) := f(x)$. Clearly this map is a linear function, it remains to show that it is well-defined. If $\pi(x) = \pi(x')$, then $f_i(x) = f_i(x')$ for each $1 \leq i \leq n$. Hence $f(x-x') = 0$ for each $1 \leq i \leq n$, so by hypothesis $f(x) = f(x')$. With this, we can now extend $\lambda$ to a linear functional $\Lambda$ on $\bbF^n$. If $e^1,\ldots ,e^n$ denote the standard basis elements of $\bbF^n$, we have:
+		\begin{align*}
+			f(x)
+			&= \Lambda(\pi(x)) \\
+			&= \Lambda(f_1(x),\ldots ,f_n(x)) \\
+			&= \Lambda\bigl( f_1(x)e^1 + \ldots f_n(x)e^n \bigr) \\
+			&= f_1\Lambda(e^1) + \ldots f_n\Lambda(e^n). \qedhere
+		\end{align*}
+	\end{proof}
+\fi
+
+
+
+
+\subsection{Dual Systems}
+
+\begin{definition}
+	Let $X$ be a TVS. The \emph{algebraic dual} of $X$, denoted by $X^\vee$, is the set of all linear functionals on $X$ (i.e., $\bfF^X$). The \emph{continuous} (or \emph{topological}) \emph{dual} of $X$, denoted by $X^\ast$, is the subspace of $X^\vee$ consisting of all continuous linear functions on $X$.
+\end{definition}
+
+\begin{definition}\label{def:dual-sys}
+	Let $X$ and $Y$ be $\bbF$-vector spaces and $b:X \times Y \rightarrow \bbF$ a bilinear form satisfying:
+	\mbox{}
+	\begin{itemize}[itemsep=1pt,topsep=3pt]
+		\item $b(x_0,y) = 0$ for all $y \in Y$ implies $x_0 = 0$;
+		\item $b(x,y_0) = 0$ for all $x \in X$ implies $y_0 = 0$.
+	\end{itemize}
+	The triple $(X,Y,b)$ is called a \emph{dual system}. We say that the function $b$ places $X$ and $Y$ in \emph{duality}. The function $b$ is called the \emph{canonical bilinear form} of duality, and is usually denoted by $ \left<\cdot,\cdot \right>$. The triple $(X,Y, \left<\cdot,\cdot \right>)$ is more conveniently denoted by $\left<X,Y \right>$.
+\end{definition}
+
+\begin{example}
+	If $X$ is an $\bbF$-vector space, the map $\left<x,f \right> := \ev_x(f)$ of $X \times X^\vee \rightarrow \bbF$ is a bilinear form, and hence defines a dual system $\left<X,X^\vee \right>$. More can be said if $X$ is a LCS: since $X^\ast$ is a subspace of $X^\vee$ which separates points in $X$, the restriction of $X \times X^\vee$ onto $X \times X^\ast$ induces a dual system $\left<X,X^\ast \right>$.
+\end{example}
+
+
+\begin{proposition}
+	If $\left<X,Y \right>$ is a dual system, then $Y$ is isomorphic to a subspace of $X^\vee$.
+\end{proposition}
+	\begin{proof}
+		For every $y \in Y$, note that $\left<\cdot,y \right>:X \rightarrow \bbF$ is a linear functional on $X$. Define $\varphi:Y \rightarrow X^\vee$ by $\varphi(y):= \left<\cdot,y \right>$. Since $\left<\cdot,\cdot \right>$ is bilinear, $\varphi$ is linear. Moreover, its kernel is clearly trivial, hence by the First Isomorphism Theorem $Y \cong \varphi(Y) \subseteq X^\vee$.
+	\end{proof}
+
+\begin{proposition}
+	Let $\left<X,Y \right>$ be a dual system and suppose $\{y_1,\ldots ,yn\}$ is a linearly independent subset of $Y$. There exists a linearly independent subset $\{x_1,\ldots ,x_n\}$ of $X$ such that $\left<x_i,y_j \right> = \delta_{ij}$.
+\end{proposition}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{corollary}\label{cor:lin-funct-rel}
+	Let $X$ be an $\bbF$-vector space and let $g, f_1,f_2,\ldots ,f_n$ be linear functionals on $X$. For any $x \in X$, if we have $f_i(x) = 0$ for all $i = 1,\ldots ,n$ implies $g(x) = 0$, then $g$ is a linear combination of $f_1,f_2,\ldots ,f_n$.
+\end{corollary}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{definition}
+	Let $\left<X,Y \right>$ be a dual system. The \emph{weak topology} on $X$, denoted by $\sigma(X,Y)$ (or $\wk$), is the initial topology generated by $\{\left<\cdot,y \right> : y \in Y\}$.
+\end{definition}
+
+\begin{remark}
+	If we define a map $\varphi:X \rightarrow Y^\vee$ by $x \mapsto \left<x,\cdot \right>$, Proposition~\ref{} says that $X$ is isomorphic to a space of linear functionals on $Y$, namely $\varphi(X)$. From Example~\ref{}, we can endow $\varphi(X)$ with the topology of pointwise convergence; i.e, the topology generated by $\{\ev_y : y \in Y\}$. But observe that:
 	\[
-		n(\gamma;\lambda)f^{(k)}(\lambda) = \frac{k!}{2\pi i} \int_{\gamma}^{} (z-\lambda)^{-(k+1)}f(z)\,dz.
-	\] 
-\end{theorem}
+		x \mapsto \left<x,y \right> = \ev_y(\left<x,\cdot \right>) = \ev_y(\varphi(x)).
+	\]
+	Hence the weak topology on $X$ is exactly the topology of pointwise convergence on $\varphi(X)$!
+\end{remark}
 
-\begin{theorem}[Runge's Theorem I]
-	Let $X$ be a Banach space, $K \subset \bbC$ be compact and let $E$ be a subset of $\left(\bbC \cup \{\infty\}\right)\setminus K$ that meets each component of $\left(	\bbC \cup \{\infty\}\right) \setminus K$. If $f$ is a Banach-valued analytic function in a neighborhood of $K$, then there are rational functions $f_n$ whose only poles lie in $E$ such that $f_n \rightarrow f$ uniformly on $K$.
-\end{theorem}
+\begin{proposition}\label{prop:dual-is-lcs}
+	If $\left<X,Y \right>$ is a dual system, then $\bigl( X,\sigma(X,Y) \bigr)$ is a LCS.
+\end{proposition}
+	\begin{proof}
+		Consider the collection of maps $ \scrP := \{|\left<\cdot,y \right>| : y \in Y\}$. By the bilinearly of $\left<\cdot,\cdot \right>$ and properties of the absolute value, we have $|\left<x_1 + x_2, y \right>| \leq |\left<x_1,y \right>| + |\left<x_2,y \right>|$ and $|\left<\alpha x,y \right>| = |\alpha| |\left<x,y \right>|$. Moreover, the contrapositive of the definition of $\left<\cdot,\cdot \right>$ says that if $x \neq 0$, then there exists a $y \in Y$ such that $\left<x,y \right> \neq 0$. Thus $\scrP$ is a separating family of seminorms, so by Theorem~\ref{thm:137} $X$ is a LCS.
+	\end{proof}
 
-\begin{theorem}[Runge's Theorem II]
-	Let $X$ be a Banach space, $G \subseteq \bbC$ open, and $E \subset \bigl( \bbC \cup \{\infty\}\bigr) \setminus G$ meet every component of $\bigl( \bbC \cup \{\infty\} \bigr) \setminus G$. If $f:G \rightarrow X$ is analytic, then there are rational functions $\{f_n\}$ whose only poles lie in $E$ such that $f_n \rightarrow f$ uniformly on compact subsets of $G$.
+\begin{theorem}\label{thm:dual-isom}
+	Let $\left<X,Y \right>$ be a dual system. Then $\bigl( X,\sigma(X,Y) \bigr)^\ast \cong Y$.
 \end{theorem}
+	\begin{proof}
+		Define $\varphi:Y \rightarrow \bigl( X,\sigma(X,Y) \bigr)^\ast$ by $\varphi(y)(x) := \left<x,y \right>$. This map is clearly linear and its kernel is trivial. It remains to show surjectivity. Let $f \in \bigl( X,\sigma(X,Y) \bigr)^\ast$. We showed in Proposition~\ref{prop:dual-is-lcs} that $\{|\left<\cdot,y \right>|:y \in Y\}$ is a family of seminorms generating the topology on $\bigl( X,\sigma(X,Y) \bigr)$, hence by Proposition~\ref{} there exists $y_1,\ldots ,y_n \in Y$ such that $|f(x)| \leq \gamma \max \{|\left<x,y_i \right>| : i = 1,\ldots ,n\}$ for every $x \in X$ and for some $\gamma > 0$. If $\left<x,y_i \right> = 0$ for every $i = 1,\ldots ,n$, then it must be the case that $f(x) = 0$. Hence by Corollary~\ref{cor:lin-funct-rel} there exists $\alpha_1,\ldots ,\alpha_n \in \bbF$ such that $f = \sum_{i=1}^{n}\alpha_i \left<\cdot,y_i \right>$. Note that $\sum_{i=1}^{n}\alpha_i y_i \in Y$, which gives:
+		\begin{align*}
+			\varphi \left( \sum_{i=1}^{n} \alpha_i y_i \right) 
+			&= \sum_{i=1}^{n} \alpha_i \varphi(y_i) \\
+			&= \sum_{i=1}^{n} \alpha_i \left<\cdot,y_i \right> \\
+			&= f.
+		\end{align*}
+		Thus $\bigl( X,\sigma(X,Y) \bigr)^\ast \cong Y$.
+	\end{proof}
+
+\subsection{Weak* Topologies and The Banach-Alaoglu Theorem}
+
+\begin{remark}
+	By the symmetry of Definition~\ref{def:dual-sys}, note that any proposition being made about $\left<X,Y \right>$ also holds for $\left<Y,X \right>$. Indeed, if $\sigma(X,Y)$ is generated by $\{\left<\cdot,y \right> : y \in Y\}$, then $\sigma(Y,X)$ is a topology on $Y$ generated by $\{\left<\cdot,x \right>: x \in X\}$. Without any extra conditions on $X$, this extra topology on $Y$ is not very interesting. However, it is especially important when $X$ is a TVS. Note that $\sigma(X,X^\ast)$ is a second topology on $X$, whilst $X^\ast$ has no topology to begin with! One might consider endowing $X^\ast$ with $\sigma(X^\ast,X^{\ast\ast})$, but as alluded there is a more natural choice.
+\end{remark}
+
+\begin{definition}
+	Let $X$ be a TVS and $\left<X,X^\ast \right>$ a dual system. The \emph{weak*} topology on $X^\ast$, denoted by $\sigma(X^\ast,X)$ (or $wk^\ast$), is the initial topology generated by $\{\left<x,\cdot\right> : x \in X \}$.
+\end{definition}
+
+\begin{theorem}
+	If $X$ is a LCS, then $\bigl( X^\ast, \sigma(X^\ast,X) \bigr)^\ast \cong X$.
+\end{theorem}	
+	\begin{proof}
+		Theorem~\ref{thm:dual-isom}
+	\end{proof}
+
+\begin{remark}
+	Since $X$ is the dual of $\bigl( X^\ast,\sigma(X^\ast,X) \bigr)^\ast$, does this mean there is a third topology on $X$, namely the weak* topology? The answer is no. The topology $\sigma\bigl( \bigl( X,\sigma(X^\ast,X) \bigr), X^\ast \bigr)$ is the weakest topology on $X$ making the maps $\{\left<\cdot,x^\ast \right>: x^\ast \in X^\ast\}$ continuous. But this is precisely $\sigma(X,X^\ast)$, hence the topologies are the same.
+\end{remark}
+
+\begin{definition}
+	Let $X$ be a TVS. If $A \subseteq X$ is closed in $\sigma(X,X^\ast)$, we say $A$ is \emph{weakly closed}. The closure of $A$ in $\sigma(X,X^\ast)$ is denoted $\cl^\ast A$.
+\end{definition}
+
+\begin{proposition}
+	If $X$ is a LCS and $A \subseteq X$ is convex, then $\cl A = \cl^\ast A$.
+\end{proposition}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{corollary}
+	Let $X$ be a LCS. A convex subset of $X$ is closed if and only if it is weakly closed.
+\end{corollary}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{definition}
+	Let $X$ be a TVS. If $A \subseteq X$, the \emph{polar} of $A$, denoted $A^\circ$, is the subset of $X^\ast$ defined by: $$A^\circ := \{x^\ast \in X^\ast : |\left<a,x^\ast \right>| \leq 1 \text{ for all $a \in A$ }\}.$$ If $B \subseteq X$, the \emph{prepolar} of $B$, denoted $^\circ B$, is the subset of $X$ defined by: $$^\circ B := \{x \in X : |\left<x,b^\ast \right>| \leq 1 \text{ for all $b^\ast \in B$}\}. $$ If $E \subseteq X$, the \emph{bipolar} of $E$ is the set $^\circ E ^\circ$.
+\end{definition}
+
+\begin{theorem}[Alaoglu's Theorem]
+	Let $X$ be a TVS and $\scrB$ its local base. If $V \in \scrB$, then $V^\circ$ is compact in $\sigma(X^\ast,X)$; i.e., it is weak*-compact.
+\end{theorem}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
+\begin{theorem}[Banach-Alaoglu]\label{thm:ban-ala}
+	If $X$ is a normed linear space, then $\overline{B}_{X^\ast}(0,1)$ is compact in $\sigma(X^\ast,X)$; i.e., it is weak*-compact.
+\end{theorem}
+	{\color{red}
+	\begin{proof}
+			
+	\end{proof}}
+
 

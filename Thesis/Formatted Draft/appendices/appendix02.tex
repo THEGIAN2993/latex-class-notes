@@ -1,0 +1,30 @@
+\chapter{The Riesz-Markov-Kakutani Representation Theorem}
+
+\section{Measures}
+
+\section{Extremally Disconnected Spaces}
+
+\subsection{Complete Regularity}
+
+\begin{definition}
+	Let $X$ be a topological space. We say $X$ is \emph{$T_1$} if for every $x,y \in X$ with $x\neq y$, there exists an open set containing $y$ but not $x$. We say $X$ is \emph{completely regular} if it is $T_1$ and for each closed set $A \subset X$ and each point $x \not\in A$, there exists $f \in C_b(X)$ such that $f(x) = 1$ and $f \equiv 0$ on $A$.
+\end{definition}
+
+\begin{proposition}
+	If $X$ is a compact Hausdorff space, then $X$ is completely regular.
+\end{proposition}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+\begin{proposition}
+	A subset of a completely regular space is completely regular.
+\end{proposition}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+\begin{proposition}
+	Let $X$ be completely regular. For each $x \in X$, define $\delta_x:C_b(X) \rightarrow \bfF$ by $\delta_x(f) := f(x)$. Then $\delta_x \in C_b(X)^\ast$ and $\lnorm \delta_x \rnorm = 1$.
+\end{proposition}
+

@@ -7,4 +7,33 @@
 \contentsline {section}{\numberline {1.2}Modules}{4}{section.1.2}%
 \contentsline {subsection}{\numberline {1.2.1}Definitions and Examples}{4}{subsection.1.2.1}%
 \contentsline {subsection}{\numberline {1.2.2}Isomorphism Theorems}{6}{subsection.1.2.2}%
-\contentsline {subsection}{\numberline {1.2.3}Free Modules \& Linear Algebra}{6}{subsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.2.3}Free Modules}{6}{subsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.2.4}Linear Algebra of Modules}{6}{subsection.1.2.4}%
+\contentsline {section}{\numberline {1.3}Tensor Products of Modules}{9}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Bilinear Pairings}{9}{subsection.1.3.1}%
+\contentsline {chapter}{\chapternumberline {2}Modules over a PID}{11}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Submodules of Free Modules over a PID}{11}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Introduction}{11}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Torsion Elements}{11}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Smith Normal Form}{12}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Elementary Row and Column Operations}{12}{subsection.2.2.1}%
+\contentsline {section}{\numberline {2.3}The Structure of Finitely Generated Modules over a PID}{18}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Change of Basis}{18}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Embedding Along the Diagonal}{18}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}The Presentation Matrix}{19}{subsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.3.4}Decomposition into $p$-Primary Components}{21}{subsection.2.3.4}%
+\contentsline {section}{\numberline {2.4}Applications to Abelian Groups}{21}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Applications to Linear Transformations}{22}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}k[x]-Modules}{22}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Polynomials Associated to a Linear Transformation}{22}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Similarity}{23}{subsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.5.4}Eigenvalues, Eigenvectors, and Eigenspaces}{24}{subsection.2.5.4}%
+\contentsline {subsection}{\numberline {2.5.5}Canonical Forms}{26}{subsection.2.5.5}%
+\contentsline {chapter}{\chapternumberline {3}The Classical Groups}{28}{chapter.3}%
+\contentsline {section}{\numberline {3.1}The Cayley-Dickson Construction}{28}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Billinear Forms over $\varmathbb {K}$}{28}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Euclidean Norms}{28}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Hermitian and Real Symmetric Forms}{28}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Orthogonality}{29}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Correspondence Between Forms and Matrices}{29}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Classification of Forms}{30}{subsection.3.2.5}%

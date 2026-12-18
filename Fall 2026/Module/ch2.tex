@@ -1,0 +1,885 @@
+\chapter{Modules over a PID}
+
+\section{Submodules of Free Modules over a PID}
+
+\subsection{Introduction}
+
+We first present a result that will be used throughout this chapter.
+
+\begin{theorem}\label{thm:submod-pid}
+	Let $R$ be a PID. If $M$ is a free $R$-module of rank $n$ and $K \subset M$ is a submodule, then $K$ is free of rank $m \leq n$.
+\end{theorem}
+	\begin{proof}
+		We prove this by induction on $n$. For the base case, if $n = 1$ then $M \simeq R$, hence $K \simeq I$ is an ideal of $R$. Since $R$ is a PID, $I = (r)$ for some $r \in R$, hence it is free of rank 1. For the inductive step, assume $n > 1$ and the result holds for all modules less than $n$. We have $M \simeq R^n$, and let $M' \subset M$ be the first $n-1$ coordinates of $R^n$. Let $\pi:M \rightarrow R$ be the projection onto the last coordinate. Then $\ker\pi = M'$, hence we have a short exact sequence:
+		\[
+			0 \xrightarrow{\phantom{a}} M' \xrightarrow{\iota} M \xrightarrow{\pi} R \xrightarrow{\phantom{a}} 0 .
+		\]
+		Now let $K \subset M$ be a submodule. Then the following is also a short exact sequence:
+		\[
+			0 \xrightarrow{\phantom{a}} K \cap M' \xrightarrow{\restr{\iota}{K}} K \xrightarrow{\restr{\pi}{K}} \pi(K) \xrightarrow{\phantom{a}} 0.
+		\]
+		Note that $M'$ is free of rank $n - 1$ and $K \cap M'$ is a submodule of $M'$. Hence by the inductive hypothesis $K \cap M'$ is free with rank less than or equal to $n-1$. Similarly, since $\pi(K)$ is a submodule of $R$, the base case implies that it is free of rank 1 (or 0). Thus the above sequence splits, hence $K \simeq (K \cap M') \oplus \pi(K)$. Since $K$ is the coproduct of free $R$-modules, $K$ is free.
+	\end{proof}
+
+It is necessary that $R$ is a PID for the base case to hold. Indeed, suppose $R$ is not a PID and consider $R[x,y]$ as an $R$-module. Then $(x,y)$ is an ideal of $R[x,y]$, but it is not free. Indeed, $yx + (-x)y = 0$, hence $\{x,y\}$ is not linearly dependent. Moreover, neither $x$ nor $y$ span $(x,y)$, as each element is distinct and coprime
+
+Another example is $\bfZ/(4)$. The submodule $\{[0]_4, [2]_4\}$ is not free, as $\left\{[2]_4\right\}$ is not linearly independent or spanning.
+
+\subsection{Torsion Elements}
+
+\begin{definition}
+	Let $M$ be an $R$-module. The \emph{torsion} of $M$ is the set $M_{\Tor} := \{m \in M : rm = 0 \text{ for some $r \in R$, $r \neq 0$}\}$. If $M_{\Tor} = \{0\}$, then $M$ is said to be \emph{torsion free}.
+\end{definition}
+
+\begin{proposition}
+	Let $R$ be a PID and $M$ an $R$-module.
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep = 1pt,topsep=3pt]
+		\item $M_{\Tor}$ is a submodule of $M$.
+		\item $M/M_{\Tor}$ is torsion free.
+	\end{enumerate}
+\end{proposition}
+	\begin{proof}
+		(1) Note that $M_{\Tor} \neq \emptyset$ because $0 \in M_{\Tor}$. Let $m,n \in M_{\Tor}$. Then there exists nonzero $a,b \in R$ such that $am = 0$ and $bn = 0$. Hence $ab(m + rn) = 0 $ for any $r \in R$, which means $M_{\Tor}$ is a submodule of $M$.
+
+		(2) Let $m + M_{\Tor} \in \left( M/M_{\Tor} \right)_{\Tor} $. Then there exists nonzero $a \in R$ such that $am + M_{\Tor} = 0 + M_{\Tor}$. Thus $am \in M_{\Tor}$, hence there exists nonzero $b \in R$ such that $b(am) = 0$. Since $R$ is a PID, and since $a$ and $b$ are nonzero, it must be that $ba \neq 0$. Thus $m \in M_{\Tor}$, and so $m + M_{\Tor} = 0 + M_{\Tor}$. Thus $\left( M/M_{\Tor} \right)_{\Tor}$ is torsion free. asdf
+	\end{proof}
+
+\begin{theorem}
+	Let $R$ be a PID and $M$ a finitely generated $R$-module. Then $M/M_{\Tor}$ is free of finite rank, and if the rank is $f$ then $M \simeq M_{\Tor} \oplus R^f$.
+\end{theorem}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+\section{Smith Normal Form}
+
+\subsection{Elementary Row and Column Operations}
+
+We will restate the following from \S~\ref{ss:free}.
+
+\begin{definition}
+	If $M$ and $N$ are $R$-modules, the set of all $R$-linear homomorphisms is denoted by $\Hom_R(M,N)$. If $M = N$, we denote this set by $\End_R(M)$. The set of all $R$-isomorphisms is denoted by $\Aut_R(M,N)$, or simply $\Aut_R(M)$ if $M = N$.
+\end{definition}
+
+\begin{proposition}
+	There are isomorphisms $\Hom_R(R^n,R^m) \simeq \Mat_{m \times n}(R)$ and $\Aut_R(R^n) \simeq \GL_n(R)$.
+\end{proposition}
+	\begin{proof}
+		Proposition~\ref{prop:mat} and ~\ref{prop:aut}.
+	\end{proof}
+
+The goal is to achieve an invariant form of a matrix in $\Mat_{m \times n}(R)$ when $R$ is a PID. We introduce the following terminology for convenience.
+
+\begin{definition}
+	We write $\diag \{a_1,\ldots a_k\} := \sum_{i = 1}^{\min(m,n)}a_i e_{ii} \in \Mat_{m \times n}(R) $ for the diagonal matrix with $a_1,\ldots ,a_k$ along the diagonal.
+\end{definition}
+
+\begin{definition}
+	We say two matrices $A,A' \in \Mat_{m \times n}(R)$ are \emph{equivalent} if there exists $P \in \GL_m(R)$ and $Q \in \GL_n(R)$ such that $A' = PAQ$. We write $A \sim A'$ in this case.
+\end{definition}
+
+\begin{definition}
+	Let $e_{ij}$ denote the $ij^\text{th}$ matrix unit in $\Mat_m(R)$, where 1 is in the $ij^\text{th}$ coordinate. The \emph{elementary row operators} on an $m \times n$ matrix are given by left multiplication of the images of the following functions:
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep=1pt, topsep=3pt]
+		\item $T_{ij}:R \rightarrow \GL_m(R)$ defined by $T_{ij}(b) := I + be_{ij}$ for all $i \neq j$ ($R_i \mapsto R_i + bR_j$).
+		\item $D_i :R^\times \rightarrow \GL_m(R)$ defined by $D_i(u):=I + (u - 1)e_{ii}$ for all $i$ ($R_i \mapsto u R_i$).
+		\item $P_{\cdot,\cdot}:\bfN^2 \rightarrow \GL_m(R)$ defined by $P_{ij} := I - e_{ii}  -e_{jj} + e_{ij} + e_{ji}$ for all $i \neq j$ ($R_i \leftrightarrow R_j$).
+	\end{enumerate}
+	The \emph{elementary column operations} on an $m \times n$ matrix are given by right-multiplication of the transpose of the images of the above functions with codomain $\GL_n(R)$.
+\end{definition}
+
+\begin{theorem}\label{thm:snf}
+	Suppose $R$ is a PID and $A \in \Mat_{m \times n}(R)$. Then:
+	\[
+		A \sim \diag \{s_1,\ldots ,s_k,0,\ldots ,0\} = \diag \{\underbrace{1,\ldots ,1}_{k-r} , \underbrace{d_1,\ldots ,d_r}_{\text{non-units}},0,\ldots ,0\},
+	\] 
+	for some $k,r \in \bfN_0$ and $s_i \in R \setminus \{0\}$ such that $s_i \mid s_j$ when $i < j$ (and similarly $d_i \mid d_j$).
+\end{theorem}
+	\begin{proof}
+		We omit the case where $R$ is a field, as it follows from the fact that any linearly independent subset can be extended to a basis. If $R$ is not a field this approach fails because in general a linearly independent set cannot be extended to a basis. 
+
+		Suppose $R$ is a Euclidean domain. Then there exists a function $\delta:R \setminus \{0\} \rightarrow \bfN_0$ satisfying:
+		\mbox{}
+		\begin{itemize}[itemsep=1pt,topsep=3pt]
+			\item $\delta(ab) \leq \delta(a) + \delta(b)$,
+			\item for every $a,b \in R$ with $b \neq 0$, there exists $q,r \in R$ such that $a = bq + r$, where either $r = 0$ or $\delta(r) < \delta(q)$.
+		\end{itemize}
+		Let $A \in \Mat_{m \times n}(R)$. Consider the following algorithm.
+\begin{lstlisting}[style=pseudocode]
+input $\mathtt{A}$
+$\mathtt{B := A}$
+$\mathtt{P := I_m}$
+$\mathtt{Q := I_n}$
+
+if $\mathtt{B = 0}$
+	return $\mathtt{B,P,Q}$
+if $\mathtt{b_{11} = 0}$
+	choose $\mathtt{b_{ij} \neq 0}$
+	if $\mathtt{i \neq 1}$
+		$\mathtt{B := P_{i1}\cdot B}$
+		$\mathtt{P := P_{i1}\cdot P}$
+	if $\mathtt{j \neq 1}$
+		$\mathtt{B := B\cdot (P_{1j})^t}$
+		$\mathtt{Q := Q\cdot (P_{1j})^t}$
+
+while $\mathtt{b_{11}}$ does not divide every entry of $\mathtt{B}$
+	if some $\mathtt{b_{1j}}$ is not divisible by $\mathtt{b_{11}}$
+		write $\mathtt{b_{1j} = b_{11}q + r}$ using Euclidean division
+		$\mathtt{B := B\cdot (T_{j1}(-q))^t}$
+		$\mathtt{Q := Q\cdot (T_{j1}(-q))^t}$
+		$\mathtt{B := B\cdot (P_{1j})^t}$
+		$\mathtt{Q := Q\cdot (P_{1j})^t}$
+	else if some $\mathtt{b_{i1}}$ is not divisible by $\mathtt{b_{11}}$
+		write $\mathtt{b_{i1} = q b_{11} + r}$ using Euclidean division
+		$\mathtt{B := T_{i1}(-q)\cdot B}$
+		$\mathtt{P := T_{i1}(-q)\cdot P}$
+		$\mathtt{B := P_{i1}\cdot B}$
+		$\mathtt{P := P_{i1}\cdot P}$
+	else
+		choose $\mathtt{i,j > 1}$ such that $\mathtt{b_{11}}$ does not divide $\mathtt{b_{ij}}$
+		$\mathtt{x := b_{i1}/b_{11}}$
+		$\mathtt{B := T_{i1}(-x)\cdot B}$
+		$\mathtt{P := T_{i1}(-x)\cdot P}$
+		$\mathtt{B := T_{1i}(1)\cdot B}$
+		$\mathtt{P := T_{1i}(1)\cdot P}$
+		% creates an entry in the first row not divisible by ${\color{green!50!black} \mathtt{b_{11}}}$
+		% new entry in position ${\color{green!50!black}\mathtt{(1,j)}}$ is ${\color{green!50!black}\mathtt{b_{ij}+(1-x)b_{1j}}}$
+		% this entry is not divisible by ${\color{green!50!black}\mathtt{b_{11}}}$
+		% next iteration enters the first if branch
+
+for $\mathtt{i = 2,\ldots,m}$
+	$\mathtt{x := b_{i1}/b_{11}}$
+	$\mathtt{B := T_{i1}(-x)\cdot B}$
+	$\mathtt{P := T_{i1}(-x)\cdot P}$
+for $\mathtt{j = 2,\ldots,n}$
+	$\mathtt{x := b_{1j}/b_{11}}$
+	$\mathtt{B := B\cdot (T_{j1}(-x))^t}$
+	$\mathtt{Q := Q\cdot (T_{j1}(-x))^t}$
+if $\mathtt{b_{11}}$ is a unit
+	$\mathtt{x := b_{11}^{-1}}$
+	$\mathtt{B := D_1(x)\cdot B}$
+	$\mathtt{P := D_1(x)\cdot P}$
+return $\mathtt{B,P,Q}$
+\end{lstlisting}
+
+
+
+
+		This algorithm terminates. We have $P \in \GL_m(R)$, $Q \in \GL_n(R)$, and $B = PAQ$, where $B$ is the following matrix:
+		\[
+			\begin{bmatrix}
+			b_{11} & 0 & \cdots & 0 \\
+			0 & b_{22} & \cdots & b_{2n} \\
+			\vdots & \vdots & \ddots & \vdots \\
+			0 & b_{m2} & \cdots & b_{mn}
+			\end{bmatrix}.
+		\] 
+		In particular, $b_{11} \neq 0$ and $b_{11} \mid b_{kl}$ for all $1 < k < m$ and $1 < l < n$. We can again apply the above algorithm to the $(m-1) \times (n - 1)$ matrix of $B$ in the bottom right. Inductively, we obtain $P \in \GL_m(R)$ and $Q \in \GL_n(R)$ such that $\diag \{s_1,\ldots ,s_k,0,\ldots ,0\} = PAQ$, where each $s_i \in R \setminus \{0\}$ and $s_i \mid s_j$ for $i < j$.
+
+		Now suppose $R$ is a PID. Since $R$ is not a Euclidean domain we cannot not in general diagonalize $A$ with row and column operations alone, and we modify the above algorithm as follows:
+\begin{lstlisting}[style=pseudocode]
+input $\mathtt{A}$
+$\mathtt{B := A}$
+$\mathtt{P := I_m}$
+$\mathtt{Q := I_n}$
+
+if $\mathtt{B = 0}$
+    	return $\mathtt{B,P,Q}$
+if $\mathtt{b_{11} = 0}$
+    	choose $\mathtt{b_{ij} \neq 0}$
+    	if $\mathtt{i \neq 1}$
+        	$\mathtt{B := P_{i1}\cdot B}$
+        	$\mathtt{P := P_{i1}\cdot P}$
+    	if $\mathtt{j \neq 1}$
+        	$\mathtt{B := B\cdot (P_{1j})^t}$
+        	$\mathtt{Q := Q\cdot (P_{1j})^t}$
+
+while $\mathtt{b_{11}}$ does not divide every entry of $\mathtt{B}$
+    	if some $\mathtt{b_{1j}}$ is not divisible by $\mathtt{b_{11}}$
+        	$\mathtt{d := gcd(b_{11},b_{1j})}$
+        	choose $\mathtt{x,y \in R}$ such that $\mathtt{b_{11}x+b_{1j}y=d}$
+        	$\mathtt{s := b_{1j}/d}$
+        	$\mathtt{t := -b_{11}/d}$
+        	$\mathtt{(u_{ij}) := I_n}$
+        	$\mathtt{u_{11} := x,\quad u_{1j} := s}$
+        	$\mathtt{u_{j1} := y,\quad u_{jj} := t}$
+        	$\mathtt{B := B\cdot (u_{ij})}$
+        	$\mathtt{Q := Q\cdot (u_{ij})}$
+    	else if some $\mathtt{b_{i1}}$ is not divisible by $\mathtt{b_{11}}$
+        	$\mathtt{d := gcd(b_{11},b_{i1})}$
+        	choose $\mathtt{x,y \in R}$ such that $\mathtt{b_{11}x+b_{i1}y=d}$
+        	$\mathtt{s := b_{i1}/d}$
+        	$\mathtt{t := -b_{11}/d}$
+        	$\mathtt{(v_{ij}) := I_m}$
+        	$\mathtt{v_{11} := x,\quad v_{1i} := y}$
+        	$\mathtt{v_{i1} := s,\quad v_{ii} := t}$
+        	$\mathtt{B := (v_{ij})\cdot B}$
+        	$\mathtt{P := (v_{ij})\cdot P}$
+    	else
+        	choose $\mathtt{i,j > 1}$ such that $\mathtt{b_{11}}$ does not divide $\mathtt{b_{ij}}$
+        	$\mathtt{q := b_{i1}/b_{11}}$
+        	$\mathtt{B := T_{i1}(-q)\cdot B}$
+        	$\mathtt{P := T_{i1}(-q)\cdot P}$
+        	$\mathtt{B := T_{1i}(1)\cdot B}$
+        	$\mathtt{P := T_{1i}(1)\cdot P}$
+
+for $\mathtt{i = 2,\ldots,m}$
+    	$\mathtt{q := b_{i1}/b_{11}}$
+    	$\mathtt{B := T_{i1}(-q)\cdot B}$
+    	$\mathtt{P := T_{i1}(-q)\cdot P}$
+for $\mathtt{j = 2,\ldots,n}$
+    	$\mathtt{q := b_{1j}/b_{11}}$
+    	$\mathtt{B := B\cdot (T_{j1}(-q))^t}$
+    	$\mathtt{Q := Q\cdot (T_{j1}(-q))^t}$
+if $\mathtt{b_{11}}$ is a unit
+    	$\mathtt{x := b_{11}^{-1}}$
+    	$\mathtt{B := D_1(x)\cdot B}$
+    	$\mathtt{P := D_1(x)\cdot P}$
+return $\mathtt{B,P,Q}$
+\end{lstlisting}
+	This algorithm terminates, and by induction will return a diagonal matrix which $A$ is similar to. This completes the proof.
+\end{proof}
+
+\begin{example}
+	Consider the Euclidean domain $\bfQ[x]$. We will apply the algorithm to the following matrix:
+	\[
+		A := \begin{bmatrix} x-2 & - 1 \\ 1 & x-3 \end{bmatrix}.
+	\]
+	Since $x-2 \not\mid -1$, Euclidean division yields $-1 = (x-2)(0) - 1$. Hence $B\cdot (T_{21}(0))^t$ leaves $B$ unchanged. The next step is $B \mapsfrom B\cdot (P_{12})^t$, so the first step of the algorithm results in:
+	\[
+		B = \begin{bmatrix} -1 & x-2 \\ x-3 & 1 \end{bmatrix}, P = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}, Q = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix} 
+	\]
+	Since $-1$ divides each term rf the matrix, we can being zeroing out the first row and column. Applying $B \mapsfrom (T_{21}(x-3))\cdot B$ gives:
+	\[
+		B = \begin{bmatrix} -1 & x-2 \\ 0 & 1 + (x-2)(x-3) \end{bmatrix}, P = \begin{bmatrix} 1  & 0 \\ x-3 & 1  \end{bmatrix}, Q = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}.
+	\] 
+	Applying $B \mapsfrom B \cdot (T_{21}(x-2))^t$ gives:
+	\[
+		B = \begin{bmatrix} -1 & 0 \\ 0 & 1 + (x-2)(x-3) \end{bmatrix}, P = \begin{bmatrix} 1 & 0 \\ x-3 & 1 \end{bmatrix}, Q = \begin{bmatrix} 0 & 1 \\ 1 & x-2 \end{bmatrix}.
+	\]
+	Thus $\diag \{-1, x^2 + 5x +7\} = P A Q$.
+\end{example}
+
+\begin{example}
+	Consider the Euclidean domain $\bfZ$. We will apply the algorithm to the following matrix:
+	\[
+		A := \begin{bmatrix}
+3&9&0\\9&-3&0\\9&9&0
+\end{bmatrix}
+	\]
+	Observe that:
+	\begin{align*}
+\begin{bmatrix}
+3&9&0\\9&-3&0\\9&9&0
+\end{bmatrix}
+&\xrightarrow{(T_{21}(-3))^t}
+\begin{bmatrix}
+3&0&0\\9&-30&0\\9&-18&0
+\end{bmatrix},
+& P&=\begin{bmatrix}
+1&0&0\\0&1&0\\0&0&1
+\end{bmatrix},
+& Q&=\begin{bmatrix}
+1&-3&0\\0&1&0\\0&0&1
+\end{bmatrix}
+\\[1em]
+&\xrightarrow{T_{21}(-3)}
+\begin{bmatrix}
+3&0&0\\0&-30&0\\9&-18&0
+\end{bmatrix},
+& P&=\begin{bmatrix}
+1&0&0\\-3&1&0\\0&0&1
+\end{bmatrix},
+& Q&=\begin{bmatrix}
+1&-3&0\\0&1&0\\0&0&1
+\end{bmatrix}
+\\[1em]
+&\xrightarrow{T_{31}(-3)}
+\begin{bmatrix}
+3&0&0\\0&-30&0\\0&-18&0
+\end{bmatrix},
+& P&=\begin{bmatrix}
+1&0&0\\-3&1&0\\-3&0&1
+\end{bmatrix},
+& Q&=\begin{bmatrix}
+1&-3&0\\0&1&0\\0&0&1
+\end{bmatrix}
+\\
+\intertext{Since $-30\nmid -18$, Euclidean division gives
+$-18=(-30)\cdot1+12$. Thus:}
+&\xrightarrow{T_{32}(-1)}
+\begin{bmatrix}
+3&0&0\\0&-30&0\\0&12&0
+\end{bmatrix},
+& P&=\begin{bmatrix}
+1&0&0\\-3&1&0\\0&-1&1
+\end{bmatrix},
+& Q&=\begin{bmatrix}
+1&-3&0\\0&1&0\\0&0&1
+\end{bmatrix}
+\\[1em]
+&\xrightarrow{P_{32}}
+\begin{bmatrix}
+3&0&0\\0&12&0\\0&-30&0
+\end{bmatrix},
+& P&=\begin{bmatrix}
+1&0&0\\0&-1&1\\-3&1&0
+\end{bmatrix},
+& Q&=\begin{bmatrix}
+1&-3&0\\0&1&0\\0&0&1
+\end{bmatrix}
+\\
+\intertext{Since $12\nmid -30$, Euclidean division gives
+$-30=12(-2)-6$. Thus:}
+&\xrightarrow{T_{32}(2)}
+\begin{bmatrix}
+3&0&0\\0&12&0\\0&-6&0
+\end{bmatrix},
+& P&=\begin{bmatrix}
+1&0&0\\0&-1&1\\-3&-1&2
+\end{bmatrix},
+& Q&=\begin{bmatrix}
+1&-3&0\\0&1&0\\0&0&1
+\end{bmatrix}
+\\[1em]
+&\xrightarrow{P_{32}}
+\begin{bmatrix}
+3&0&0\\0&-6&0\\0&12&0
+\end{bmatrix},
+& P&=\begin{bmatrix}
+1&0&0\\-3&-1&2\\0&-1&1
+\end{bmatrix},
+& Q&=\begin{bmatrix}
+1&-3&0\\0&1&0\\0&0&1
+\end{bmatrix}
+\\[1em]
+&\xrightarrow{T_{32}(2)}
+\begin{bmatrix}
+3&0&0\\0&-6&0\\0&0&0
+\end{bmatrix},
+& P&=\begin{bmatrix}
+1&0&0\\-3&-1&2\\-6&-3&5
+\end{bmatrix},
+& Q&=\begin{bmatrix}
+1&-3&0\\0&1&0\\0&0&1
+\end{bmatrix}.
+\end{align*}
+		Thus $\diag\{3,-6\} = PAQ$.
+\end{example}
+
+We will show that each class of equivalent matrices have uniquely determined diagonal forms up to units. First, we introduce the following terminology.
+
+\begin{definition}
+	Let $A \in \Mat_{m \times n}(R)$, $I \subseteq \{1,\ldots ,m\}$, and $J \subseteq \{1,\ldots ,n\}$ such that $m - |I| = n - |J|$.
+	\begin{enumerate}[label = (\arabic*),itemsep = 1pt,topsep=-3pt]
+		\item The square matrix obtained from $A$ by deleting rows $I$ and columns $J$ is called a \emph{submatrix} of $A$ and is denoted $A_{IJ}$.
+		\item Given a submatrix $A_{ij}$ of $A$, its \emph{minor} is $M_{ij}:= \det A_{ij}$. The \emph{degree} of a minor is the number fo rows/columns of the square matrix $A_{ij}$.
+		\item The \emph{rank} of $A$ is the largest degree of a nonzero minor of $A$, denoted by $\rank(A)$.
+	\end{enumerate}
+\end{definition}
+
+\begin{theorem}
+	Suppose $R$ is a PID, $A \in \Mat_{m \times n}(R)$, and $\rank(A) = k$. For each $1 \leq i \leq k$, let $\Delta_i(A) = \Delta_i$ be the greatest common divisor of the degree-$i$ minors of $A$. Suppose:
+	\[
+		A \sim \diag \{s_1,\ldots ,s_k,0,\ldots ,0\}
+	\] 
+	with $s_i \mid s_j$ for $i < j$ as in Theorem~\ref{thm:snf}. Then $\Delta_i$ divides $\Delta_{i+1}$ for each $i$, and:
+	\[
+		s_1 \sim \Delta_1,\hspace{5pt} s_i \sim \Delta_i\Delta_{i-1}^{-1}, \hspace{5pt}2 \leq i \leq k,
+	\] 
+	where $\sim$ means $s_i$ and $\Delta_{i}\Delta_{i-1}^{-1}$ differ up to units.
+\end{theorem}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+This theorem allows us to quickly compute the diagonal entries of a matrix, and also proves that these diagonal entries are invariant up to units. We define this invariant form as follows.
+
+\begin{definition}
+	Suppose $R$ is a PID and $A \in \Mat_{m \times n}(R)$. The diagonal matrix obtained from Theorem~\ref{thm:snf} is called the \emph{Smith normal form} of $A$, and is denoted by $\SNF(A)$.
+\end{definition}
+
+This invariant form will be crucial for the main structure theorem of this chapter.
+
+\section{The Structure of Finitely Generated Modules over a PID}
+
+\subsection{Change of Basis}
+
+\begin{definition}
+	Let $e$ and $e'$ be bases for a free $R$-module $R^n$ of rank $n$
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep=1pt,topsep=3pt]
+		\item If $v \in R^n$ with $v = \sum_{i=1}^{n} v_i e_i$, we define $[v]_e := (v_1,\ldots ,v_n)^t$.
+		\item If $L \in \End_R(R^n)$, the matrix $[L]_{e'}^e$ is given by $[v]_{e'} \mapsto [L(v)]_e$.
+		\item The \emph{change of basis} matrix is $[\id]_{e'}^e$.
+	\end{enumerate}
+\end{definition}
+
+\begin{proposition}
+	Let $e:= \{e_1,\ldots ,e_n\}$ and $e' := \{e_1',\ldots ,e_n'\}$ be bases for a free $R$-module of rank $n$.
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep = 1pt, topsep=3pt]
+		\item $[\id]_{e'}^e \in \GL_n(R)$, and $([\id]_{e'}^e)^{-1} = [\id]_{e}^{e'}$.
+		\item The $i^\text{th}$ column of $[\id]_{e'}^e$ is $[e_i']_e$.
+		\item If $L \in \End_R(R^n)$, the $i^\text{th}$ column of $[L]_{e'}^e$ is $[L(e_i')]_e$.
+	\end{enumerate}
+\end{proposition}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+\begin{proposition}
+	Let $e := \{e_1,\ldots ,e_n\}$ be a bases for a free $R$-module of rank $n$ and suppose $P \in \GL_n(R)$.
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep = 1pt, topsep=3pt]
+		\item There exists a basis $e' := \{e_1',\ldots ,e_n'\}$ such that $P = [\id]_{e'}^e$. In particular, $e_i' = \sum_{k=1}^{n} (P)_{ki}e_k$.
+		\item There exists a basis $e'' := \{e_1'',\ldots ,e_n''\}$ such that $P = [\id]_{e}^{e'}$. In particular, $e_i'' = \sum_{k=1}^{n} (P^{-1})_{ki}e_k$.
+	\end{enumerate}
+\end{proposition}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+\subsection{Embedding Along the Diagonal}
+
+\begin{proposition}
+	Suppose $R^n \simeq \bigoplus_{i = 1}^n R_{e_i}$ is the free $R$-module of rank $n$ with basis $\{e_1,\ldots ,e_n\}$. Suppose $(d_i)e_i \subset R e_i$ for each $i =1,\ldots ,n$. There are natural isomorphisms:
+	\[
+		\frac{R e_i}{(d_i)e_i} \simeq \left( \frac{R}{(d_i)} \right)e_i \simeq \frac{R}{(d_i)}.
+	\] 
+\end{proposition}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+\begin{definition}
+	Let $R^n \simeq \bigoplus_{i=1}^{n}Re_i$, where $\{e_1,\ldots ,e_n\}$ is a basis for $R^n$. We say a submodule $K \subseteq R^n$ is \emph{direct sum compatible} if $K = \bigoplus_{i = 1}^n (K \cap Re_i)$.
+\end{definition}
+
+Note that a submodule of the form $\bigoplus_{i=1}^{n} (d_i)e_i$ is automatically direct sum compatible.
+
+\begin{proposition}\label{prop:line-up}
+	Let $d_1,\ldots ,d_n \in R$ and $\{e_1,\ldots ,e_n\}$ a basis for $R^n$. Then:
+	\[
+		\frac{\bigoplus_{i=1}^{n} Re_i}{\bigoplus_{i=1}^{n} (d_i)e_i} \simeq \bigoplus_{i=1}^{n} \left( \frac{R}{(d_i)} \right)e_i.
+	\] 
+\end{proposition}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+\begin{definition}
+	Let $A:R^n \rightarrow R^n$ be an $R$-module homomorphism and $\{e_1,\ldots ,e_n\}$ a basis for $R^n$. We say $A$ \emph{embeds $R^n$ along the diagonal} if $A(e_i) = d_i e_i$ for each $i=1,\ldots ,n$.
+\end{definition}
+
+\begin{corollary}\label{cor:diag}
+	If $A:R^n \rightarrow R^n$ is an $R$-module homomorphism, $\{e_1,\ldots ,e_n\}$ a basis for $R^n$, and $A$ embeds $R^n$ along the diagonal, then $\Image A = \bigoplus_{i=1}^{n} (d_i)e_i$ and:
+	\[
+		\frac{R^n}{\Image A} \simeq \bigoplus_{i=1}^{n} \left( \frac{R}{(d_ii)} \right) e_i.
+	\] 
+\end{corollary}
+	\begin{proof}
+		Observe that:
+		\begin{align*}
+			\Image A
+			&= \left\{A(r) : r \in R\right\} \\
+			&= \left\{A \left( \sum_{i=1}^{n} r_i e_i \right) : r_i \in R\right\} \\
+			&= \left\{\sum_{i=1}^{n}r_i d_i e_i : r_i \in R \right\} \\
+			&= \bigoplus_{i=1}^{n} (d_i)e_i.
+		\end{align*}
+		Proposition~\ref{prop:line-up} then gives:
+		\[
+			\frac{R^n}{\Image A} \simeq \frac{\bigoplus_{i=1}^{n} R e_i}{\bigoplus_{i=1}^{n} (d_i)e_i} \simeq \bigoplus_{i=1}^{n} \left( \frac{R}{(d_i)} \right)e_i. \qedhere
+		\] 
+	\end{proof}
+
+\subsection{The Presentation Matrix}
+
+\begin{theorem}[Structure Theorem I]\label{thm:st1}
+	Let $R$ be a PID and $M$ a finitely generated $R$-module. Then:
+	\[
+		M \simeq \bigoplus_{i=1}^{r} \frac{R}{(d_i)} \oplus R^f.
+	\]
+	for a (possibly empty) set of nonzero nonunits $d_i$ satisfying $d_i | d_j$ whenever $i < j$ and a nonnegative integer $f$.
+\end{theorem}
+	\begin{proof}
+		Suppose $\{x_1,\ldots ,x_n\}$ are generators for $M$. Let $e:= \{e_1,\ldots ,e_n\}$ be a basis for $R^n$ and define $\pi:R^n \rightarrow M$ by $\sum_{i=1}^{n} r_i e_i \mapsto \sum_{i=1}^{n} r_i x_i$. This is a surjective $R$-linear homomorphism, and by Theorem~\ref{thm:submod-pid} $\ker\pi$ is free of rank $m \leq n$. Let $\{y_1,\ldots ,y_m\}$ be a basis for $\ker \pi$ and $f := \{f_1,\ldots ,f_n\}$ another basis for $R^n$. Define $L:R^n \rightarrow R^n$ by:
+		\[
+			f_i \mapsto
+			\begin{cases}
+				y_i, & i \leq m \\
+				0, & i > m,
+			\end{cases}
+		\] 
+		and extend linearly. Then $\Image L = \ker \pi$, yielding the following exact sequence:
+		\begin{center}
+\begin{tikzcd}
+    R^n \arrow[r, "{[L]_{f}^{e}}"]
+    & R^n \arrow[r, "\pi"]
+    & M \arrow[r]
+    & 0
+\end{tikzcd}
+		\end{center}
+		By Theorem~\ref{thm:snf}, there exists $P,Q \in \GL_n(R)$ such that:
+		\[
+			P([L]_f^e)Q = \SNF([L]_f^e) = \diag \{\underbrace{1,\ldots ,1}_{m-r}, d_1,\ldots ,d_r, \underbrace{0,\ldots ,0}_{n-m}\}
+		\] 
+		where $d_1,\ldots ,d_r$ are non-units and unique (with respect to our choice of basis) up to units such that $d_i \mid d_j$ whenever $i < j$. Since $P,Q \in \GL_n(R)$, by Proposition~\ref{} there exists bases $e' := \{e_1', \ldots , e_n'\}$ and $f' := \{f_1',\ldots ,f_n'\}$ such that $P = [\id]_{e}^{e'}$ and $Q = [\id]_{f'}^f$, where $e_i' = \sum_{k=1}^{n} (P^{-1})_{ki}e_k$ and $f_i' = \sum_{k=1}^{n} (Q)_{ki}f_k$ for each $i$. This means $\diag \{1,\ldots ,1,d_1,\ldots ,d_r,0,\ldots ,0\} = [L]_{f'}^{e'}$. In particular, the $i^\text{th}$ column of $[L]_{f'}^{e'}$ is:
+		\[
+			[L(f_i')]_{e'}=
+			\begin{cases}
+				[e_i']_{e'}, & 1 \leq i \leq m-r \\
+				[d_i e_i']_{e'}, & m-r < i \leq m \\
+				[0]_{e'}, & m < i \leq n
+			\end{cases}.
+		\] 
+		Thus:
+		\[
+			L(f_i')=
+			\begin{cases}
+				e_i', & 1 \leq i \leq m-r \\
+				d_i e_i', & m-r < i \leq m \\
+				0, & m < i \leq n
+			\end{cases}.
+		\]
+		Since $L$ embeds $R^n$ along the diagonal, Corollary~\ref{cor:diag} gives:
+		\begin{align*}
+			\frac{R^n}{\Image L}
+			&\simeq \frac{\bigoplus_{i=1}^{n} R e_i'}{\bigoplus_{i=1}^{m-r} (1)e_i' \oplus \bigoplus_{i=m-r+1}^{m} (d_i)e_i' \oplus \bigoplus_{i=m+1}^{n}(0)e_i'  } \\
+			&\simeq \bigoplus_{i=1}^{m-r} \left( R/(1) \right)e_i' \oplus \bigoplus_{i=m-r+1}^{m} (R/(d_i))e_i' \oplus \bigoplus_{i=m+1}^{n}(R/(0))e_i'  \\
+		\end{align*}
+		Simplifying and reindexing yields:
+		\[
+			\frac{R^n}{\Image L} \simeq \bigoplus_{i=1}^{r} \frac{R}{(d_i)} \oplus R^f,
+		\] 
+		where $f := n-m$. Since $\pi$ was surjective and the above sequence was exact, the First Isomorphism Theorem finally gives:
+		\[
+			M \simeq \frac{R^n}{\ker \pi} \simeq \frac{R^n}{\Image L} \simeq \bigoplus_{i=1}^{r} \frac{R}{(d_i)} \oplus R^f. \qedhere
+		\] 
+	\end{proof}
+
+The above proof resulted in the following diagram:
+\begin{center}
+\begin{tikzcd}[row sep=large, column sep=large]
+    R^n
+        \arrow[r, "{[L]_f^e}"]
+        \arrow[d, "{Q^{-1}}"']
+    & R^n
+        \arrow[r, "\pi"]
+        \arrow[d, "P"']
+    & M
+        \arrow[r]
+        \arrow[d, "\Phi"]
+    & 0
+    \\
+    R^n
+        \arrow[r, "{\SNF([L]_f^e)}"']
+    & R^n
+        \arrow[r, "q"']
+    & {\displaystyle
+        \bigoplus_{i=1}^{r} R/(d_i) \oplus R^{f}}
+        \arrow[r]
+    & 0
+\end{tikzcd}
+\end{center}
+
+Note that these unique $d_i$ depended on our choice of basis for $R^n$!
+
+\begin{definition}
+	The matrix $\bigl( [L]_e^f \bigr)^{\tr}$ in Theorem~\ref{thm:st1} is called the \emph{presentation matrix} for $M$ with respect to $e$ and $f$.
+\end{definition}
+
+\subsection{Decomposition into $p$-Primary Components}
+
+\section{Applications to Abelian Groups}
+
+\newpage
+\section{Applications to Linear Transformations}
+
+
+Throughout, let $k$ be a field, $k[x]$ the polynomial ring, and $V$ an $n$-dimensional $k$-vector space.
+
+\subsection{k[x]-Modules}
+
+\begin{proposition}\label{prop:kxmod}
+	Let $T \in \End_k(V)$. Then $V$ can be made into a $k[x]$-module, denoted by $V_T$, with action $k[x] \times V \rightarrow V$ given by $(f(x),v) \mapsto f(T)v$. Moreover, $V_T$ is torsion and finitely generated.
+\end{proposition}
+	\begin{proof}
+		The proof that $V_T$ is a $k[x]$-module is omitted. Let $v \in V_T$. Note that the set $\{v,Tv,T^2v,\ldots ,T^nv\}$ is linearly independent in $V$, as $\dim_kV = n$. Thus there exists $a_0,\ldots ,a_n \in k$, not all of which are zero, such that $a_0v + a_1Tv + \ldots +a_n T^nv = 0$. Consequently, the nonzero polynomial $p(x) = a_0 + a_1x + \ldots +a_nx^n$ satisfyies $p(x)v = p(T)v = 0$. Thus $V_T = \Tor(V_T)$.
+
+		Now choose a $k$-basis $v_1,\ldots ,v_n \in V$. Since $V$ and $V_T$ are equal as sets, every $v \in V_T$ can be written $v = a_1v_1 + \ldots  + a_nv_n$, where $a_1,\ldots ,a_n \in k$. In particular, each $a_1,\ldots ,a_n \in k[x]$, hence $V_T = \left<v_1,\ldots ,v_n \right>$.
+	\end{proof}
+
+Since $V_T$ is a finitely generated module over the PID $k[x]$, by Theorem~\ref{thm:st1} we can write $V_T \simeq \bigoplus_{i=1}^{r} \frac{k[x]}{(d_i(x)}$, where each $d_i \in k[x]$ are uniquely determined monic polynomials satisfying $d_i \mid d_j$ for $i < j$.
+
+The following fact will be useful throughout this section.
+
+\begin{theorem}
+	Let $f \in k[x]$ be a monic polynomial of degree $n \geq 1$. The quotient ring $\frac{k[x]}{(f)}$ is a $k$-vector space of dimension $n$, with $k$-basis $\{1+(f),x+(f), x^2 + (f),\ldots ,x^{n-1}+(f)\}$. The element $x+(f)$ is a root of $f(x)$ in $\frac{k[x]}{(f)}$
+\end{theorem}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+\subsection{Polynomials Associated to a Linear Transformation}
+
+\begin{definition}
+	Let $T \in \End_k(V)$. Using Theorem~\ref{thm:st1}, let $d_1,\ldots ,d_r$ be the complete list of nonconstant monic polynomial invariants of $V_T$, with $d_i \mid d_j$ for $i < j$. The \emph{minimal polynomial} of $T$ is $m_T(x) := d_r(x)$. The \emph{characteristic polynomial} of $T$ is $p_T(x) := \prod_{i=1}^r d_i(x)$.
+\end{definition}
+
+\begin{proposition}
+	Let $T \in \End_k(V)$. Then $m_T(T) = p_T(T) = 0$. 
+\end{proposition}
+	\begin{proof}
+		This followings from Theorem~\ref{thm:st1}. Indeed, we have $m_T(x)\cdot V_T = 0$ and $p_T(x)\cdot V_T = 0$.
+	\end{proof}
+
+\begin{proposition}
+	Let $T \in \End_k(V)$. The minimal polynomial $m_T(x)$ is the generator for $\Ann_{k[x]}(V_T)$. 
+\end{proposition}
+
+\begin{proposition}
+	Let $T \in \End_k(V)$. Then $\deg(p_T) = \dim_k(V) = n$.
+\end{proposition}
+	\begin{proof}
+		Applying Theorem~\ref{thm:st1} to $V_T$, by Theorem~\ref{} each $\frac{k[x]}{(d_i)}$ is a $k$-vector space with basis $\{1 + (f),x + (d_i), \ldots, x^{\deg(d_i) - 1} + (d_i) \}$. Therefore $\dim_k\left( \frac{k[x]}{(d_i)} \right) = \deg(d_i)$. This gives:
+		\begin{align*}
+			n
+			&= \dim_k(V) \\
+			&= \dim_k(V_T) \\
+			&= dim_k \left( \bigoplus_{i=1}^{r} \frac{k[x]}{(d_i)} \right)  \\
+			&= \sum_{i=1}^{r} \dim_k \left( \frac{k[x]}{(d_i)} \right)  \\
+			&= \sum_{i=1}^{r} \deg(d_i) \\
+			&= \deg \left( \prod_{i=1}^r d_i \right)  \\
+			&= \deg(p_T). \qedhere
+		\end{align*}
+	\end{proof}
+
+
+
+
+
+
+\subsection{Similarity}
+
+\begin{definition}
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep = 1pt, topsep=3pt]
+		\item Linear transformations $S,T \in \End_k(V)$ are \emph{similar} if there exists an element $M \in \Aut_k(V)$ such that $T = MSM^{-1}$
+		\item Matrices $A,B \in \Mat_n(k)$ are \emph{similar} if there exists an element $P \in \GL_n(k)$ such that $B = PAP^{-1}$.
+	\end{enumerate}
+\end{definition}
+
+Choosing a basis $\scre$ for $V$ and writing $k^n = [V]_\scre$, $A = [S]_\scre$, $B = [T]_\scre$, and $P = [M]_\scre$, we obtain the following two diagrms which describe similarity:
+\[
+\begin{tikzcd}
+V \arrow[r, "T"]                 & V                 \\
+V \arrow[r, "S"'] \arrow[u, "M"] & V \arrow[u, "M"']
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}
+k^n \arrow[r, "B"]                 & k^n                 \\
+k^n \arrow[r, "A"'] \arrow[u, "P"] & k^n \arrow[u, "P"']
+\end{tikzcd}
+\]
+
+\begin{proposition}
+	Two matrices $A,B \in \Mat_n(k)$ are similar if and only if they represent the same linear transformation with resopect to two bases of $V$.
+\end{proposition}
+	\begin{proof}
+		Suppose $B = PAP^{-1}$ with $P \in \GL_n(k)$. Since $P$ is invertible, it can be viewed as a basis change matrix $P = [\id]_\scre^\scrf$ for some basis $\scrf$ of $k^n$. Then if $A = [T]_\scre$, we have that $B = [T]_\scrf$. 
+	\end{proof}
+
+\begin{proposition}
+	Two linear transformations $S,T \in \End_k(V)$ are similar if and only if they are represented by the same matrix with respect to different bases.
+\end{proposition}
+	\begin{proof}
+		Suppose $T = MSM^{-1}$ with $M \in \Aut_k(V)$. Since $M$ is an automorphism, it can be viewed as a basis change matrix $M = [\id]_\scre^\scrf$ for some basis $\scrf$ of $k^n$. Then:
+		\[
+			[T]_\scre = [MSM^{-1}]_\scre = [M]_\scre [S]_\scre [M]_\scre^{-1} = [\id]_\scre^\scrf [S]_\scre \bigl([\id]_\scrf^\scre\bigr)^{-1} = [S]_\scrf. \qedhere
+		\] 
+	\end{proof}
+
+\begin{theorem}
+	Let $A,B \in \Mat_n(k)$. Let $(k^n)_A$ and $(k^n)_B$ denote the $k$-vector space $k^n$ made into a $k[x]$-module via $A$ and $B$ respectively. Then the following are equivalent.
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep = 1pt,topsep=3pt]
+		\item $A$ and $B$ are similar.
+		\item $(k^n)_A \simeq (k^n)_B$ as $k[x]$-modules.
+		\item $(k^n)_A$ and $(k^n)_B$ have the same invariant factors.
+		\item $\SNF(xI - A) = \SNF(xI - B)$.
+		\item $xI-A$ and $xI - B$ are equivalent in $M_n(k[x])$.
+	\end{enumerate}
+\end{theorem}	
+	\begin{proof}
+		(a)$\Leftrightarrow$(b) Suppose $B = PAP^{-1}$ for some $P \in \GL_n(k)$. Since $(k^n)_A = (k^n)_B$ as sets, the map $P:(k^n)_A \rightarrow (k^n)_B$ is a $k$-linear transformation. We will show that it is also a $k[x]$-module homomorphism. Linearity is automatically preserved, so we just need to show that $P$ stabilizes the action defined on $(k^n)_A$. Note that:
+		\begin{align*}
+			P(xv)
+			&= P(Av) \\
+			&= (PA)(v) \\
+			&= (BP)(v) \\
+			&= B(P(v)) \\
+			&= xP(v) \\
+		\end{align*}
+		Since this holds true for all $x$, and since $B^i = PA^i P^{-1}$ for all $i \in \bfN$, it follows for any polynomial $p \in k[x]$. Thus $(k^n)_A \simeq (k^n)_B$. Conversely, suppose $(k^n)_A \simeq (k^n)_B$ as $k[x]$-modules. Since every $k[x]$-isomorphism is automatically a $k$-isomorphism, it can be represented by some $P \in \GL_n(k)$. Then $P(xv) = xP(v) = B(P(v)) = (BP)(v)$ for all $v \in (k^n)_A$, hence $PA=BP$. 
+
+		(b)$\Leftrightarrow$(c) \nameref{thm:st1} says that $(k^n)_A$ and $(k^n)_B$ are each isomorphic to a coproduct of cyclic modules $k[x]/(d_i)$, where $d_i \in k[x]$ is uniquely determined. Therefore $(k^n)_A \simeq (k^n)_B$ if and only if they have the same invariant factors.
+
+		(c)$\Leftrightarrow$(d) The invariant factors of $A$ and $B$ are defined by $\SNF(xI - A)$ and $\SNF(xI-B)$, so this follows by definition.
+
+		(d)$\Leftrightarrow$(e) Matrices are equivalent if and only if they have the same invariant factors by Theorem~\ref{thm:snf}.
+	\end{proof}
+
+\begin{example}
+	{\color{red} \qed}	
+\end{example}
+
+\subsection{Eigenvalues, Eigenvectors, and Eigenspaces}
+
+\begin{definition}
+	Let $T \in \End_k(V)$.
+	\mbox{}
+\begin{enumerate}[label = (\arabic*),itemsep = 1pt, topsep=3pt]
+	\item An \emph{eigenvalue} of $T$ is an element $\lambda \in k$ for which $\ker(T-\lambda)$ is nonzero.
+	\item The \emph{eigenspace} of an eigenvalue $\lambda$ is the (nonzero) subspace $E_\lambda = \ker(T-\lambda) \subset V$.
+	\item An \emph{eigenvector} of an eigenvalue $\lambda$ is any element of $E_\lambda$.
+	\item An \emph{eigenbasis} is a basis of eigenvectors.
+	\item The \emph{algebraic multiplicity} $\mu_a(\lambda)$ is the multiplicity of $\lambda$ as a root of $p_T(x)$.
+	\item The \emph{geometric multiplicity} is $\mu_g(\lambda) := \dim_k E_\lambda$.
+\end{enumerate}\end{definition}
+
+\begin{theorem}
+	Fix $T \in \End_k(V)$.
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep = 1pt,topsep=3pt]
+		\item $\lambda \in k$ is an eigenvalue for $T$ if and only if $(x-\lambda) \mid p_T(x)$.
+		\item If $V_T \simeq \frac{k[x]}{(d(x))}$ by \nameref{thm:st1} and $\lambda \in k$ is an eigenvalue for $T$, then $E_\lambda \simeq \frac{\left( \frac{d(x)}{x-\lambda} \right) }{(d(x))} \simeq k$.
+		\item $\mu_g(\lambda) = |\{i : x-\lambda \mid d_i(x)\}$.
+		\item $\mu_g(\lambda) \leq \mu_a(\lambda)$, and $\sum_{\lambda}^{} \mu_a(\lambda) \leq \dim_k(V)$.
+		\item $T$ is diagonalizable if and only if $m_T(x)$ splits into distinct linear factors.
+	\end{enumerate}
+\end{theorem}
+	\begin{proof}
+		(1) Using \nameref{thm:st1}, write $V_T \simeq \bigoplus_{i=1}^{r} \frac{k[x]}{(d_i(x))}$. Suppose $\lambda \in k$ is an eigenvalue for $T$. Then $(x-\lambda)v = 0$ for all $v \in E_\lambda$ Suppose towards contradiction $(x-\lambda) \not\mid p_T(x)$. Then $(x-\lambda) \not\mid m_T(x)$ (since $m_T(x) \mid P_T(x)$). Since $(x-\lambda)$ is prime in $k[x]$, it must be that $(x-\lambda)$ and $m_T(x)$ are coprime. By Bezout's Identity, there exists polynomials $q,r \in k[x]$ such that $(x-\lambda)q(x) + m_T(x)r(x) = 1$. With this, for any $v \in E_\lambda$ we can write:
+		\begin{align*}
+			v = 1\cdot v
+			&= (x-\lambda)q(x)v + m_T(x)r(x)v \\
+			&= 0.
+		\end{align*}
+		This contradicts $E_\lambda$ being nonzero. It must be that $x-\lambda \mid m_T(x) \mid p_T(x)$. Conversely, suppose that $(x-\lambda) \mid p_T(x)$. Since $x-\lambda$ is prime, and since $p_T(x) = \prod_{i = 1}^r d_i(x)$, it must be that $(x-\lambda) \mid d_i(x)$ for some $i = 1,\ldots ,r$. Hence there exists some $q \in k[x]$ such that $(x-\lambda)q(x) = d_i(x)$. In particular, the coset $q(x) + (d_i(x))$ is nonzero, as $\deg(q) < \deg(d_i)$. Moreover, we get:
+		\[
+			(x-\lambda) \bigl( q(x) + (d_i(x) \bigr) = (x-\lambda)q(x) + (d_i(x)) = 0.
+		\] 
+		Let $v \in V_T$ be the preimage of $\bigl(0+(d_1(x)),\ldots ,q(x) + (d_i(x)), \ldots , 0+(d_r(x))\bigr)$ under the Structure Theorem isomorphism. This element is clearaly nonzero, and $(x-\lambda)v = 0$. Thus $\ker(T -\lambda)$ is nonzero, hence $\lambda$ is an eigenvalue.
+
+		(2) Let $\theta: V_T \xrightarrow{\sim} \frac{k[x]}{(d(x))}$ denote the isomorphism of the structure theorem. Define:
+		\[
+			\pi: \left(\frac{d(x)}{x-\lambda}\right)
+			\rightarrow
+			\frac{\left(\frac{d(x)}{x-\lambda}\right)}{(d(x))},
+			\hspace{15pt}
+			p(x)\frac{d(x)}{x-\lambda}
+			\mapsto
+			p(x)\frac{d(x)}{x-\lambda}+(d(x)).
+		\]
+		This is clearly a $k[x]$-homomorphism with $\ker \pi = (d(x))$. Claim: $\Image \pi = \Image \restr{\theta}{E_\lambda}$. Let $p(x)+(d(x)) \in \Image \restr{\theta}{E_\lambda}$. Then $p(x)+(d(x)) = \theta(v)$ for some $v \in E_\lambda$. Hence:
+		\begin{align*}
+			(x-\lambda)\bigl(p(x)+(d(x))\bigr)
+			&= (x-\lambda)\theta(v)\\
+			&= \theta\bigl((T-\lambda I)v\bigr)\\
+			&= 0+(d(x)).
+		\end{align*}
+		Thus $d(x)\mid p(x)(x-\lambda)$, so
+		$d(x)q(x)=p(x)(x-\lambda)$ for some $q(x)\in k[x]$.
+		This means $p(x)=q(x)\frac{d(x)}{x-\lambda}$, and hence:
+		\[
+			\pi\left(q(x)\frac{d(x)}{x-\lambda}\right)
+			=p(x)+(d(x)).
+		\]
+		Thus $\Image \restr{\theta}{E_\lambda}\subseteq \Image \pi$. Conversely, let
+		$p(x)\frac{d(x)}{x-\lambda}+(d(x))\in\Image\pi$, and set
+		\[
+			v=\theta^{-1}\left(
+				p(x)\frac{d(x)}{x-\lambda}+(d(x))
+			\right).
+		\]
+		Note that:
+		\begin{align*}
+			\theta\bigl((T-\lambda I)v\bigr)
+			&=(x-\lambda)\theta(v)\\
+			&=(x-\lambda)\left(
+				p(x)\frac{d(x)}{x-\lambda}+(d(x))
+			\right)\\
+			&=p(x)d(x)+(d(x))\\
+			&=0+(d(x)).
+		\end{align*}
+		Since $\theta$ is injective, $(T-\lambda I)v=0$, so $v\in E_\lambda$.
+		Hence
+		\[
+			p(x)\frac{d(x)}{x-\lambda}+(d(x))
+			=\theta(v)\in\Image\restr{\theta}{E_\lambda},
+		\]
+		giving $\Image\pi=\Image\restr{\theta}{E_\lambda}$.
+		Since $\theta$ restricts to an isomorphism onto its image, we obtain: $E_\lambda \simeq \Image\restr{\theta}{E_\lambda} =\Image\pi=\frac{\left(\frac{d(x)}{x-\lambda}\right)}{(d(x))}$. Now define:
+		\[
+			\psi:k[x]\rightarrow
+			\frac{\left(\frac{d(x)}{x-\lambda}\right)}{(d(x))},
+			\hspace{15pt}
+			p(x)\mapsto p(x)\frac{d(x)}{x-\lambda}+(d(x)).
+		\]
+		This is also clearly a surjective $k[x]$-homomorphism.
+		If $\psi(p(x))=0+(d(x))$, then
+		\[
+			p(x)\frac{d(x)}{x-\lambda}+(d(x))=0+(d(x)).
+		\]
+		Thus $d(x)\mid p(x)\frac{d(x)}{x-\lambda}$, which implies
+		$x-\lambda\mid p(x)$, and hence $p(x)\in(x-\lambda)$.
+		Conversely, note that
+		\[
+			\psi\bigl((x-\lambda)q(x)\bigr)
+			=q(x)d(x)+(d(x))
+			=0+(d(x)),
+		\]
+		so $(x-\lambda)q(x)\in\ker\psi$.
+		Therefore $\ker\psi=(x-\lambda)$.
+		By the First Isomorphism Theorem and evaluation at $\lambda$,
+		we obtain the following isomorphisms of $k$-vector spaces:
+		\[
+			k
+			\simeq \frac{k[x]}{(x-\lambda)}
+			\simeq \frac{\left(\frac{d(x)}{x-\lambda}\right)}{(d(x))}
+			\simeq E_\lambda.
+		\]
+		{\color{red} DNF \qedhere}
+	\end{proof}
+
+\subsection{Canonical Forms}
+
+\begin{theorem}[Rational Canonical Form]
+	Every $T \in \End_k(V)$ has the \emph{rational canonical form}:
+	\[
+		RCF(T) := \bigoplus_{i=1}^{r} C(d_i(x))
+	\] 
+	where $C(d_i(x))$ is the companion matrix of the $i^{\text{th}}$ invariant factor of $V_T$. 
+\end{theorem}
+	\begin{proof}
+		We first consider the case where $V_T \simeq \frac{k[x]}{(d(x)}$. Suppose $d(x) = x^n + a_{n-1}x^{n-1} + \ldots + a_1x + a_0$. If $L_x:\frac{k[x]}{(d(x))} \rightarrow \frac{k[x]}{(d(x))}$ denotes left multiplication by $x$, and $$\scrv := \{1 + (d(x)),x + (d(x)),x^2 + (d(x)),\ldots ,x^{\deg(d)-1} + (d(x))\}$$ is the Kronecker basis for $\frac{k[x]}{(d(x))}$, then:
+		\begin{align*}
+			[L_x]_{\scrv}
+			&= \begin{bmatrix}
+0      & 0      & \cdots &        & 0      & -a_0     \\
+1      & 0      & \cdots &        & 0      & -a_1     \\
+0      & 1      & \cdots &        & 0      & -a_2     \\
+\vdots & \vdots & \ddots & \ddots & \vdots & \vdots   \\
+       &        &        &        & 0      & -a_{n-2} \\
+0      & 0      & \cdots & 0      & 1      & -a_{n-1}
+\end{bmatrix} \\
+&= C(d(x)) \\
+		\end{align*}	
+	\end{proof}
+
+
+
+

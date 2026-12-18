@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.21.0 (TeX Live 2025)  (format=lualatex 2025.3.8)  6 OCT 2026 13:04
+This is LuaHBTeX, Version 1.21.0 (TeX Live 2025)  (format=lualatex 2025.3.8)  16 DEC 2026 11:47
  restricted system commands enabled.
  file:line:error style messages enabled.
 **_main.tex
@@ -785,7 +785,19 @@ LaTeX Font Info:    Redeclaring math symbol \ell on input line 245.
 LaTeX Font Info:    Redeclaring math symbol \imath on input line 275.
 LaTeX Font Info:    Redeclaring math symbol \jmath on input line 276.
 LaTeX Font Info:    Redeclaring math symbol \wp on input line 277.
-) (/usr/local/texlive/2025/texmf-dist/tex/latex/datetime/datetime.sty
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/mathalpha/mathalpha.sty
+Package: mathalpha 2025/01/17 - 1.145mathalpha (License LPPL) Michael Sharpe
+ `mathalpha' v1.145, 2025/01/17, a renaming of mathalfa (msharpe)
+LaTeX Font Info:    Redeclaring math alphabet \mathcal on input line 561.
+)
+LaTeX Font Info:    Redeclaring math alphabet \mathscr on input line 22.
+LaTeX Font Info:    Overwriting math alphabet `\mathscr' in version `normal'
+(Font)                  U/zeus/m/n --> U/BOONDOX-cal/m/n on input line 22.
+LaTeX Font Info:    Overwriting math alphabet `\mathscr' in version `bold'
+(Font)                  U/zeus/b/n --> U/BOONDOX-cal/m/n on input line 22.
+LaTeX Font Info:    Overwriting math alphabet `\mathscr' in version `bold'
+(Font)                  U/BOONDOX-cal/m/n --> U/BOONDOX-cal/b/n on input line 23.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/datetime/datetime.sty
 Package: datetime 2015/03/20 v2.60 Date Time Package
  (/usr/local/texlive/2025/texmf-dist/tex/latex/fmtcount/fmtcount.sty
 Package: fmtcount 2025/02/09 v3.10 Displaying the values of LaTeX counters (NT,VB,NE)
@@ -852,7 +864,7 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 Class memoir Warning: The fancyhdr package is not recommended with memoir.
 (memoir)              We have our own well integrated interface to handle
 (memoir)              headers and footers. See the manual section 7.3
-(memoir)              onwards for details. on input line 43.
+(memoir)              onwards for details. on input line 47.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
@@ -925,7 +937,7 @@ Class memoir Warning: The titlesec package is not recommended with memoir.
 (memoir)              With it we loose some of the features provides by the
 (memoir)              class. We provide our own interface to adjust how 
 (memoir)              sections and chapters should look like.
-(memoir)              See the manual sections 6.4 through 6.6 for details.  on input line 182.
+(memoir)              See the manual sections 6.4 through 6.6 for details.  on input line 186.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/titlesec/titlesec.sty
 Package: titlesec 2025/01/04 v2.17 Sectioning titles
@@ -1458,7 +1470,7 @@ Package fontspec Info:
 (fontspec)             <->"[TeXGyrePagellaX-BoldSlanted.otf]:mode=node;script=latn;language=dflt;+tlig;+tnum;+lnum;+smcp;"
 
 Package translations Info: No language package found. I am going to use `english' as default language. on input line 12.
- (./_main.aux (./ch1.aux) (./ch2.aux) (./app2.aux))
+ (./_main.aux (./ch1.aux) (./ch2.aux) (./app1.aux) (./app2.aux))
 \openout1 = _main.aux
 
 LaTeX Font Info:    Checking defaults for OML/npxmi/m/it on input line 12.
@@ -1668,12 +1680,14 @@ LaTeX Font Info:    Font shape `LMX/npxexx/b/n' will be
 (Font)              scaled to size 8.0pt on input line 1.
 LaTeX Font Info:    Font shape `LMX/npxexx/b/n' will be
 (Font)              scaled to size 6.1pt on input line 1.
-)
+
 
 [1{/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}
 
 
-]
+])
+
+[2]
 \openout2 = ch1.aux
  (./ch1.tex
 LaTeX Font Info:    Trying to load font information for U+zeuex on input line 40.
@@ -1711,21 +1725,32 @@ LaTeX Warning: Reference `' on page 5 undefined on input line 242.
 
 
 [5]
-LaTeX Font Info:    Trying to load font information for U+zeus on input line 286.
- (/usr/local/texlive/2025/texmf-dist/tex/latex/eulervm/uzeus.fd
-File: uzeus.fd 2005/01/11 v4.0 (WaS)
+LaTeX Font Info:    Trying to load font information for U+BOONDOX-cal on input line 286.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/boondox/uboondox-cal.fd
+File: uboondox-cal.fd 2011/04/26 Fontinst v1.933 font definitions for U/BOONDOX-cal.
 )
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 10.95pt on input line 286.
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 8.0pt on input line 286.
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 6.1pt on input line 286.
-
 
 [6]
 
 LaTeX Warning: Reference `' on page 7 undefined on input line 310.
+
+./ch1.tex:316: Undefined control sequence.
+l.316 ... each $a \in \scrA$, we have $L_a \in \cB
+                                                  (\scrA \times \bbF)$.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./ch1.tex:317: Undefined control sequence.
+l.317 ...a \rnorm_{\ast} := \lnorm L_a \rnorm_{\cB
+                                                  (\scrA \times \bbF)}$. The...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
 
 
 LaTeX Warning: Reference `' on page 7 undefined on input line 352.
@@ -1784,12 +1809,6 @@ LaTeX Font Info:    Font shape `U/zeur/m/n' will be
 LaTeX Font Info:    Font shape `U/zeur/m/n' will be
 (Font)              scaled to size 7.3pt on input line 456.
 LaTeX Font Info:    Font shape `U/zeur/m/n' will be
-(Font)              scaled to size 5.5pt on input line 456.
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 9.0pt on input line 456.
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 7.3pt on input line 456.
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
 (Font)              scaled to size 5.5pt on input line 456.
 
 
@@ -1882,12 +1901,6 @@ LaTeX Font Info:    Font shape `U/zeur/m/n' will be
 (Font)              scaled to size 10.5pt on input line 1.
 LaTeX Font Info:    Font shape `U/zeur/m/n' will be
 (Font)              scaled to size 7.9pt on input line 1.
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 14.4pt on input line 1.
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 10.5pt on input line 1.
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 7.9pt on input line 1.
 
 
 LaTeX Font Warning: Font shape `U/wasy/m/n' in size <10.5> not available
@@ -1935,92 +1948,17 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 
 ]
-LaTeX Font Info:    Font shape `OML/npxmi/m/it' will be
-(Font)              scaled to size 12.0pt on input line 90.
-LaTeX Font Info:    Font shape `OML/npxmi/m/it' will be
-(Font)              scaled to size 8.8pt on input line 90.
-LaTeX Font Info:    Font shape `OML/npxmi/m/it' will be
-(Font)              scaled to size 6.6pt on input line 90.
-LaTeX Font Info:    Font shape `LMS/npxsy/m/n' will be
-(Font)              scaled to size 12.0pt on input line 90.
-LaTeX Font Info:    Font shape `LMS/npxsy/m/n' will be
-(Font)              scaled to size 8.8pt on input line 90.
-LaTeX Font Info:    Font shape `LMS/npxsy/m/n' will be
-(Font)              scaled to size 6.6pt on input line 90.
-LaTeX Font Info:    Font shape `LMX/npxexx/m/n' will be
-(Font)              scaled to size 12.0pt on input line 90.
-LaTeX Font Info:    Font shape `LMX/npxexx/m/n' will be
-(Font)              scaled to size 8.8pt on input line 90.
-LaTeX Font Info:    Font shape `LMX/npxexx/m/n' will be
-(Font)              scaled to size 6.6pt on input line 90.
-LaTeX Font Info:    Font shape `U/npxmia/m/it' will be
-(Font)              scaled to size 12.0pt on input line 90.
-LaTeX Font Info:    Font shape `U/npxmia/m/it' will be
-(Font)              scaled to size 8.8pt on input line 90.
-LaTeX Font Info:    Font shape `U/npxmia/m/it' will be
-(Font)              scaled to size 6.6pt on input line 90.
-LaTeX Font Info:    Font shape `U/npxsym/m/n' will be
-(Font)              scaled to size 12.0pt on input line 90.
-LaTeX Font Info:    Font shape `U/npxsym/m/n' will be
-(Font)              scaled to size 8.8pt on input line 90.
-LaTeX Font Info:    Font shape `U/npxsym/m/n' will be
-(Font)              scaled to size 6.6pt on input line 90.
-LaTeX Font Info:    Font shape `U/npxsyc/m/n' will be
-(Font)              scaled to size 12.0pt on input line 90.
-LaTeX Font Info:    Font shape `U/npxsyc/m/n' will be
-(Font)              scaled to size 8.8pt on input line 90.
-LaTeX Font Info:    Font shape `U/npxsyc/m/n' will be
-(Font)              scaled to size 6.6pt on input line 90.
-LaTeX Font Info:    Font shape `U/npxexa/m/n' will be
-(Font)              scaled to size 12.0pt on input line 90.
-LaTeX Font Info:    Font shape `U/npxexa/m/n' will be
-(Font)              scaled to size 8.8pt on input line 90.
-LaTeX Font Info:    Font shape `U/npxexa/m/n' will be
-(Font)              scaled to size 6.6pt on input line 90.
-LaTeX Font Info:    Font shape `U/zeur/m/n' will be
-(Font)              scaled to size 12.0pt on input line 90.
-LaTeX Font Info:    Font shape `U/zeur/m/n' will be
-(Font)              scaled to size 8.8pt on input line 90.
-LaTeX Font Info:    Font shape `U/zeur/m/n' will be
-(Font)              scaled to size 6.6pt on input line 90.
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 12.0pt on input line 90.
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 8.8pt on input line 90.
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 6.6pt on input line 90.
-LaTeX Font Info:    Font shape `OML/npxmi/b/it' will be
-(Font)              scaled to size 12.0pt on input line 90.
-LaTeX Font Info:    Font shape `OML/npxmi/b/it' will be
-(Font)              scaled to size 8.8pt on input line 90.
-LaTeX Font Info:    Font shape `OML/npxmi/b/it' will be
-(Font)              scaled to size 6.6pt on input line 90.
-LaTeX Font Info:    Font shape `LMS/npxsy/b/n' will be
-(Font)              scaled to size 12.0pt on input line 90.
-LaTeX Font Info:    Font shape `LMS/npxsy/b/n' will be
-(Font)              scaled to size 8.8pt on input line 90.
-LaTeX Font Info:    Font shape `LMS/npxsy/b/n' will be
-(Font)              scaled to size 6.6pt on input line 90.
-LaTeX Font Info:    Font shape `LMX/npxexx/b/n' will be
-(Font)              scaled to size 12.0pt on input line 90.
-LaTeX Font Info:    Font shape `LMX/npxexx/b/n' will be
-(Font)              scaled to size 8.8pt on input line 90.
-LaTeX Font Info:    Font shape `LMX/npxexx/b/n' will be
-(Font)              scaled to size 6.6pt on input line 90.
+
+LaTeX Warning: Reference `' on page 17 undefined on input line 91.
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 90.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 90.
+LaTeX Warning: Reference `' on page 17 undefined on input line 91.
 
 )
 
 [17]
-\openout2 = app2.aux
- (./app2.tex
+\openout2 = app1.aux
+ (./app1.tex
 
 [18
 
@@ -2036,6 +1974,18 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 [21]
 
 [22]
+./app1.tex:313: Undefined control sequence.
+<recently read> \cB 
+                    
+l.313 ...ontaining neighborhoods of $0$. Then $\cB
+                                                  '$ is a convex balanced lo...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
 
 [23]
 
@@ -2045,23 +1995,620 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 [26]
 
-LaTeX Warning: Reference `' on page 27 undefined on input line 579.
+[27]
+
+LaTeX Warning: Reference `' on page 28 undefined on input line 640.
 
 
-LaTeX Warning: Reference `' on page 27 undefined on input line 579.
+LaTeX Warning: Reference `' on page 28 undefined on input line 640.
 
 
-LaTeX Warning: Reference `' on page 27 undefined on input line 597.
+LaTeX Warning: Reference `' on page 28 undefined on input line 658.
 
 
 
-[27])
+[28])
 
-[28]
+[29]
+\openout2 = app2.aux
+ (./app2.tex
+./app2.tex:8: Undefined control sequence.
+<recently read> \cA 
+                    
+l.8 ...X$ be a set. An \emph{algebra of sets} $\cA
+                                                   \subset \scrP(X)$ is a co...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:10: Undefined control sequence.
+l.10 ... finite union: if $E_1,E_2,...,E_n \in \cA
+                                                  $, then $\bigcup_{i = 1}^n...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:10: Undefined control sequence.
+l.10 ... \cA$, then $\bigcup_{i = 1}^n E_n \in \cA
+                                                  $;
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:11: Undefined control sequence.
+l.11 ...tem closed under complement: if $E \in \cA
+                                                  $, then $E^c \in \cA$.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:11: Undefined control sequence.
+l.11 ...plement: if $E \in \cA$, then $E^c \in \cA
+                                                  $.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:13: Undefined control sequence.
+l.13 	    The pair $(X,\cA
+                          )$ is called an \emph{measurable space}. If $\cA$ ...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:13: Undefined control sequence.
+<recently read> \cA 
+                    
+l.13 ...called an \emph{measurable space}. If $\cA
+                                                  $ is closed under countabl...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:13: Undefined control sequence.
+<recently read> \cA 
+                    
+l.13 ...ed under countable union, then we say $\cA
+                                                  $ is a \emph{$\sigma$-alge...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:17: Undefined control sequence.
+<recently read> \cE 
+                    
+l.17 ...\emph{$\sigma$-algebra generated by $\cE$}
+                                                   is:
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:21: Undefined control sequence.
+<argument> \split@tag \begin {split} \cM 
+                                         (\scrE ) := \bigcap \{\cA \mid \scr...
+l.21             \end{split}
+                            
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:21: Undefined control sequence.
+<argument> ...plit} \cM (\scrE ) := \bigcap \{\cA 
+                                                  \mid \scrE \subset \cA , \...
+l.21             \end{split}
+                            
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:21: Undefined control sequence.
+<argument> ...bigcap \{\cA \mid \scrE \subset \cA 
+                                                  , \cA \text { is a $\sigma...
+l.21             \end{split}
+                            
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:21: Undefined control sequence.
+<argument> ... \{\cA \mid \scrE \subset \cA , \cA 
+                                                  \text { is a $\sigma $-alg...
+l.21             \end{split}
+                            
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:21: Undefined control sequence.
+<argument> \split@tag \begin {split} \cM 
+                                         (\scrE ) := \bigcap \{\cA \mid \scr...
+l.21             \end{split}
+                            
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:21: Undefined control sequence.
+<argument> ...plit} \cM (\scrE ) := \bigcap \{\cA 
+                                                  \mid \scrE \subset \cA , \...
+l.21             \end{split}
+                            
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:21: Undefined control sequence.
+<argument> ...bigcap \{\cA \mid \scrE \subset \cA 
+                                                  , \cA \text { is a $\sigma...
+l.21             \end{split}
+                            
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:21: Undefined control sequence.
+<argument> ... \{\cA \mid \scrE \subset \cA , \cA 
+                                                  \text { is a $\sigma $-alg...
+l.21             \end{split}
+                            
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:26: Undefined control sequence.
+l.26 ...\sigma$-algebra} on $X$ is $\scrB_X := \cM
+                                                  (\scrT)$. Members of $\scr...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:30: Undefined control sequence.
+<recently read> \cM 
+                    
+l.30         Let $X$ be a nonempty set and $\cM
+                                               $ a $\sigma$-algebra on $X$. ...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:30: Undefined control sequence.
+l.30 ...$. A \emph{measure} is a function $\mu:\cM
+                                                   \rightarrow [0,\infty]$ s...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:33: Undefined control sequence.
+l.33 ...tem if $\{E_j\}_{j = 1}^\infty \subset \cM
+                                                  $ are pairwise disjoint, a...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:35: Undefined control sequence.
+l.35 	    We call the ordered triple $(X,\cM
+                                            ,\mu)$ a \emph{measure space}. T...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:35: Undefined control sequence.
+l.35 ...ph{measure space}. The sets $E \subset \cM
+                                                  $ are called \emph{measura...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:35: Undefined control sequence.
+l.35 ... \bigcup_{j = 1}^\infty E_j$, $E_j \in \cM
+                                                  $ for all $j$, and $\mu(E_...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:52: Undefined control sequence.
+<recently read> \cA 
+                    
+l.52 	Let $X$ be a nonempty set and $\cA
+                                         \subseteq \scrP(X)$ an algebra of s...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:52: Undefined control sequence.
+l.52 ...an algebra of sets. A function $\mu_0 :\cA
+                                                   \rightarrow [0,\infty]$ i...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:56: Undefined control sequence.
+l.56 ...em If $\{E_i\}_{i =  1}^\infty \subset \cA
+                                                  $ is a family of pairwise ...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:56: Undefined control sequence.
+l.56 ...s with $\bigcup_{i = 1}^\infty E_i \in \cA
+                                                  $, then $\mu_0 \left( \big...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+Overfull \hbox (8.4553pt too wide) in paragraph at lines 56--57
+[]\TU/TeXGyrePagellaX(0)/m/n/10.95 If $\LMS/npxsy/m/n/10.95 f\U/zeur/m/n/10.95 E[]\LMS/npxsy/m/n/10.95 g[] $ \TU/TeXGyrePagellaX(0)/m/n/10.95 is a fam-ily of pair-wise dis-joint sets with $[][] \U/zeur/m/n/10.95 E[] \LMS/npxsy/m/n/10.95 2$\TU/TeXGyrePagellaX(0)/m/n/10.95 , then $\U/zeur/m/n/10.95 [] [] \U/npxmia/m/it/10.95 = [][] \U/zeur/m/n/10.95 []\LMS/npxsy/m/n/10.95 ¹\U/zeur/m/n/10.95 E[]\LMS/npxsy/m/n/10.95 º$\TU/TeXGyrePagellaX(0)/m/n/10.95 . 
+ []
+
+./app2.tex:61: Undefined control sequence.
+<recently read> \cA 
+                    
+l.61 ...nd $\mu_0$ a premeasure on an algebra $\cA
+                                                   \subset \scrP(X)$. Then $...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:61: Undefined control sequence.
+<recently read> \cM 
+                    
+l.61 ...mu_0$ can be extended to a measure on $\cM
+                                                  (\cA)$.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:61: Undefined control sequence.
+l.61 ...$ can be extended to a measure on $\cM(\cA
+                                                  )$.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+
+[30
+
+
+
+
+]
+./app2.tex:67: Undefined control sequence.
+l.67 	Let $(X,\cM
+                 )$ and $(X,\cN)$ be measurable spaces. A function $f:X \rig...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:67: Undefined control sequence.
+l.67 	Let $(X,\cM)$ and $(X,\cN
+                               )$ be measurable spaces. A function $f:X \rig...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:67: Undefined control sequence.
+<argument>  $(\cM 
+                  ,\cN )$-measurable
+l.67 ...$ is called \emph{ $(\cM,\cN)$-measurable}
+                                                   if $f^{-1}(E)$ is $\cM$-m...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:67: Undefined control sequence.
+<argument>  $(\cM ,\cN 
+                       )$-measurable
+l.67 ...$ is called \emph{ $(\cM,\cN)$-measurable}
+                                                   if $f^{-1}(E)$ is $\cM$-m...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:67: Undefined control sequence.
+<recently read> \cM 
+                    
+l.67 ...M,\cN)$-measurable} if $f^{-1}(E)$ is $\cM
+                                                  $-measurable for every $E ...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:67: Undefined control sequence.
+l.67 ...$ is $\cM$-measurable for every $E \in \cN
+                                                  $. If $\cN = \scrB_Y$, the...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:67: Undefined control sequence.
+<recently read> \cN 
+                    
+l.67 ...-measurable for every $E \in \cN$. If $\cN
+                                                   = \scrB_Y$, then $f$ is c...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:67: Undefined control sequence.
+<recently read> \cM 
+                    
+l.67 ...then $f$ is called \emph{$\cM$-measurable}
+                                                  .
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:71: Undefined control sequence.
+l.71 	Let $(X,\cM
+                 )$ be a measurable space and $E \subset X$. The \emph{chara...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:79: Undefined control sequence.
+<recently read> \cM 
+                    
+l.79 	The function $\chi_E$ is $\cM
+                                   $-measurable if and only if $E \in \cM$.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:79: Undefined control sequence.
+l.79 ...$\cM$-measurable if and only if $E \in \cM
+                                                  $.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:87: Undefined control sequence.
+<recently read> \cM 
+                    
+l.87 	Let $f:X \rightarrow [0,\infty]$ be $\cM
+                                              $-measurable. There exists a s...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:91: Undefined control sequence.
+l.91 	Let $(X,\cM
+                 ,\mu)$ be a measure space. If $\varphi = \sum_{i = 1}^{n} \...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:105: Undefined control sequence.
+l.105 	Let $(X,\cM
+                  )$ be a measurable space. The map $\nu:\cM \rightarrow [-\...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:105: Undefined control sequence.
+l.105 ...$ be a measurable space. The map $\nu:\cM
+                                                   \rightarrow [-\infty,\inf...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:110: Undefined control sequence.
+l.110 ...tem If $\{E_i\}_{i =1}^\infty \subset \cM
+                                                  $ is a disjoint family of ...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:115: Undefined control sequence.
+l.115 ...mu_1$ and $\mu_2$ are measures on $(X,\cM
+                                                  )$, and atleast one is fin...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:119: Undefined control sequence.
+l.119 	Let $\nu$ be a signed meausre on $(X,\cM
+                                               )$ and $E \in \cM$. We say $E...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:119: Undefined control sequence.
+l.119 ...igned meausre on $(X,\cM)$ and $E \in \cM
+                                                  $. We say $E$ is \emph{pos...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:119: Undefined control sequence.
+l.119 ...ve} if $\nu(F) \geq 0$ for all $F \in \cM
+                                                  $, $F \subset E$. We say $...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:119: Undefined control sequence.
+l.119 ...ve} if $\nu(F) \leq 0$ for all $F \in \cM
+                                                  $, $F \subset E$. We say $...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:119: Undefined control sequence.
+l.119 ...{null} if $\nu(F) = 0$ for all $F \in \cM
+                                                  $, $F \subset E$.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:123: Undefined control sequence.
+l.123 	Two measures $\mu$ and $\nu$ on $(X,\cM
+                                              )$ are \emph{mutually singular...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:123: Undefined control sequence.
+l.123 ...there exists measurable sets $E,F \in \cM
+                                                  $ such that $E \cup F = X$...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:129: Undefined control sequence.
+l.129 	If $\nu$ is a signed measure on $(X,\cM
+                                              )$, there exist unique positiv...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+./app2.tex:129: Undefined control sequence.
+l.129 ...e measures $\nu^+$ and $\nu^-$ on $(X,\cM
+                                                  )$ such that $\nu = \nu^+ ...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+
+[31]
+./app2.tex:133: Undefined control sequence.
+l.133 	If $\nu$ is a signed measure on $(X,\cM
+                                              )$, the \emph{total variation}...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+
+[32]
+
+[33]
+
+[34])
+
+[35]
 \tf@toc=\write6
 
 \openout6 = _main.toc
- (./_main.aux (./ch1.aux) (./ch2.aux) (./app2.aux))
+ (./_main.aux (./ch1.aux) (./ch2.aux) (./app1.aux) (./app2.aux))
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2020/03/25>
@@ -2075,23 +2622,23 @@ LaTeX Font Warning: Size substitutions with differences
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `_main.out' has not changed.
-(rerunfilecheck)             Checksum: 30AABAF6B4FC4EA8BD6C93B294379CCC;5090.
+(rerunfilecheck)             Checksum: 8DFED723F485D4AE226520F3D21CD542;6888.
 )
 
 Here is how much of LuaTeX's memory you used:
- 51337 strings out of 475506
+ 51641 strings out of 475506
  125061,1977958 words of node,token memory allocated
- 1624 words of node memory still in use:
-   7 hlist, 2 vlist, 2 rule, 3 glue, 4 kern, 1 glyph, 99 attribute, 200 glue_spec, 99 attribute_list, 5 write nodes
-   avail lists: 1:4,2:899,3:519,4:92,5:771,6:139,7:6706,8:71,9:1162,10:9,11:346
- 72241 multiletter control sequences out of 65536+600000
- 668 fonts using 48608703 bytes
- 107i,15n,104p,1408b,883s stack positions out of 10000i,1000n,20000p,200000b,200000s
-{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}</usr/local/texlive/2025/texmf-dist/fonts/opentype/public/newpx/TeXGyrePagellaX-Italic.otf>{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/newpx/px-lms.enc}</usr/local/texlive/2025/texmf-dist/fonts/opentype/public/newpx/TeXGyrePagellaX-Bold.otf></usr/local/texlive/2025/texmf-dist/fonts/opentype/public/newpx/TeXGyrePagellaX-Regular.otf></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newpx/NewPXMI_gnu.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/euex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eurm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eurm5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eurm7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eusm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eusm7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newpx/pxmiaX.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newpx/pxsys.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/txfonts/txsyc.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txsym.pfb>
-Output written on _main.pdf (29 pages, 371013 bytes).
+ 1680 words of node memory still in use:
+   7 hlist, 2 vlist, 2 rule, 3 glue, 4 kern, 1 glyph, 113 attribute, 200 glue_spec, 113 attribute_list, 5 write nodes
+   avail lists: 1:4,2:1254,3:613,4:92,5:781,6:163,7:6704,8:71,9:1162,10:10,11:356
+ 72589 multiletter control sequences out of 65536+600000
+ 532 fonts using 39851679 bytes
+ 107i,20n,104p,1408b,1693s stack positions out of 10000i,1000n,20000p,200000b,200000s
+{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}</usr/local/texlive/2025/texmf-dist/fonts/opentype/public/newpx/TeXGyrePagellaX-Italic.otf>{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/newpx/px-lms.enc}</usr/local/texlive/2025/texmf-dist/fonts/opentype/public/newpx/TeXGyrePagellaX-Bold.otf></usr/local/texlive/2025/texmf-dist/fonts/opentype/public/newpx/TeXGyrePagellaX-Regular.otf></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newpx/NewPXMI_gnu.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/euex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eurm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eurm5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eurm7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newpx/pxmiaX.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newpx/pxsys.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/txfonts/txsyc.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/boondox/zxxrw8a.pfb>
+Output written on _main.pdf (37 pages, 414245 bytes).
 
-PDF statistics: 611 PDF objects out of 1000 (max. 8388607)
- 548 compressed objects within 6 object streams
- 250 named destinations out of 1000 (max. 131072)
- 240 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 764 PDF objects out of 1000 (max. 8388607)
+ 693 compressed objects within 7 object streams
+ 322 named destinations out of 1000 (max. 131072)
+ 328 words of extra memory for PDF output out of 10000 (max. 100000000)
 

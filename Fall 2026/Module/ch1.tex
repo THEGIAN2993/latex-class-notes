@@ -75,7 +75,7 @@ A \arrow[r, "\tau_i"'] \arrow[ru, "\exists! \varphi", dotted] & A_i
 \end{proposition}
 
 \begin{definition}
-	Let $\scrC$ be a category and let $\{B_i\}_{i \in I}$ be a family of onjects in $\scrC$. The \emph{coproduct} over $\{B_i\}_{i \in I}$, denoted by $\bigl( \coprod_{i \in I}B_i, \{\iota_i\}_{i \in I} \bigr)$, is the initial object in \catname{Cocone$(\{B_i\}_{i \in I})$}.
+	Let $\scrC$ be a category and let $\{B_i\}_{i \in I}$ be a family of onjects in $\scrC$. The \emph{coproduct} over $\{B_i\}_{i \in I}$, denoted by $\bigl( \coprod_{i \in I}B_i, \{\iota_i\}_{i \in I} \bigr)$, is the initial object in \catname{Cocone$(\{B_i\}_{i \in I})$}. When $I$ is finite, we instead denote the coproduct by $\bigoplus_{i=1}^{n} B_i = B_1 \oplus \ldots \oplus B_n$.
 \end{definition}
 
 \begin{proposition}\label{prop:cocone-up}
@@ -281,7 +281,7 @@ R/\Ann_R(M) \times M \arrow[ru]         &
 
 {\color{red} DNF}
 
-\subsection{Free Modules \& Linear Algebra}
+\subsection{Free Modules}\label{ss:free}
 
 \begin{definition}
 	A \emph{basis} for an $R$-module $M$ is a set $\{x_i\}_{i \in I} \subset M$ such that $\{x_i\})_{i \in I}$ is linearly independent and spans $M$. In this case, we say $M$ is \emph{free}. 
@@ -290,10 +290,10 @@ R/\Ann_R(M) \times M \arrow[ru]         &
 \begin{theorem}\label{thm:coprod-exist}
 	Coproducts exist in \catname{$R$-Mod}.
 \end{theorem}
-	{\color{red}
 	\begin{proof}
-			
-	\end{proof}}
+		{\color{red} \qedhere}
+	\end{proof}
+
 
 \begin{definition}
 	Let $I$ be an index set. The \emph{free module} on $I$ is $R^{(I)} := \coprod_{I}R_i$. If $1_i$ denotes the mutliplicative identity of $R_i$, then $R^{(I)}$ has $\{1_i\}_{i \in I}$ as a basis. An $R$-module $M$ is called \emph{free} if there exists an index set $I$ such that $M \simeq R^{(I)}$.
@@ -320,7 +320,22 @@ I \arrow[rd, "f"'] \arrow[r, "\iota"] & R^{(I)} \arrow[d, "\exists!g", dotted] \
 		This follows immediately from Theorem~\ref{thm:coprod-exist} Proposition~\ref{prop:cocone-up}.
 	\end{proof}
 
-\begin{proposition}\label{prop:hom-isom-mat}
+\begin{theorem}
+	Suppose the following sequence is exact:
+		\begin{center}
+		\begin{tikzcd}
+			0 \arrow[r] & M' \arrow[r, "\iota"] & M \arrow[r, "\pi"] & M'' \arrow[r] & 0
+		\end{tikzcd}
+		\end{center}
+	If $M''$ is free, then the sequence splits.
+\end{theorem}
+	\begin{proof}
+		Since $M''$ is free, write $M \simeq R^{(I)}$. Let $\{1_i\}_{i \in I}$ denote the basis of $R^{(I)}$. 
+	\end{proof}
+
+
+\subsection{Linear Algebra of Modules}
+\begin{proposition}\label{prop:mat}
 	There is an isomorphism $\Hom_R(R^n,R^m) \simeq \Mat_{m \times n}(R)$.
 \end{proposition}
 	\begin{proof}
@@ -352,12 +367,12 @@ I \arrow[rd, "f"'] \arrow[r, "\iota"] & R^{(I)} \arrow[d, "\exists!g", dotted] \
 		\item $\det I_n = 1$.
 	\end{enumerate}
 \end{proposition}
-	{\color{red}
 	\begin{proof}
-			
-	\end{proof}}
+		{\color{red} \qedhere}
+	\end{proof}
 
-\begin{proposition}
+
+\begin{proposition}\label{prop:aut}
 	There is an isomorphism $\Aut_R(R^n) \simeq \GL_n(R) = \{A \in \Mat_n(R) : \det A \in R^\times\}$. Moreover, $\det : GL_n(R) \rightarrow R^\times$ is a group homomorphism.
 \end{proposition}
 	\begin{proof}
@@ -440,3 +455,73 @@ A_x &:= \begin{bmatrix}
 
 Then $\det A_x=x^2-6x+13$, and hence $L_{3+2i}^{2}-6L_{3+2i}+13=0$.
 \end{example}
+
+\section{Tensor Products of Modules}
+
+Throughout, assume $R$ to be a commutative ring with $1$.
+
+\subsection{Bilinear Pairings}
+
+\begin{definition}
+	Let $M$ and $N$ be $R$-module. An \emph{$R$-bilinear pairing} of $M$ and $N$ into an $R$-module $P$ is a map $\mu:M \times N \rightarrow P$ such that $\mu$ is $R$-linear in each argument.
+\end{definition}
+
+\begin{example}\label{ex:bilinear}
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),topsep=-3pt]
+		\item Let $\Omega$ be an $R$-algbebra and $S$,$T$ subalgebras. Define $S \times T \rightarrow \Omega$ by $(s,t) \mapsto st$. This is an $R$-bilinear map.
+		\item If $I,J \subset R$ are ideals, then $I\times J \rightarrow R$ defined by $(a,b) \mapsto ab$ is an $R$-bilinear map. The image of this map would be $IJ$. Similarly, $R/I \times R/J \rightarrow R/(I+J)$ given by $(a+I,b+J) \mapsto ab + (I+J)$ defines an $R$-bilinear map.
+		\item If $I \subset R$ is an ideal and $M$ is an $R$-module, then $R/I \times M \rightarrow M/IM$ given by $(a+I,m) \mapsto am +IM$ is an $R$-bilinear map.
+	\end{enumerate}
+\end{example}
+
+\begin{definition}
+	Let $M$ and $N$ be $R$-modules. The category $\scrB(M,N)$ has as:
+	\mbox{}
+	\begin{itemize}[itemsep=1pt,topsep=3pt]
+		\item objects pairs $(P,\mu)$, where $P$ is an $R$-module and $\mu:M \times N \rightarrow P$ is bilinear;
+		\item morphisms $f:(P,\mu) \rightarrow (P',\mu')$, where $f:P \rightarrow P'$ is $R$-linear and satisfies $f \circ \mu = \mu'$ (i.e., a commuting diagram).
+	\end{itemize}
+	For each object $(P,\mu)$, its associated identity morphism is $\id_P$. The associative property required follows from two facts: all triangles commute, and from associativity of $R$-modules.
+\end{definition}
+
+Illustrated in Example~\ref{ex:bilinear}, each object $\scrB(M,N)$ presents a kind of "multiplication" for $M$ and $N$. We will show that there is an initial object in this category \textemdash which will be the most general multiplication possible
+
+\begin{theorem}\label{thm:tensor-init}
+	Let $M$ and $N$ be $R$-modules. There exists an initial object $M \otimes_R N$ in the category $\scrB(M,N)$
+\end{theorem}
+	\begin{proof}
+		We will show that for any $(P,\mu) \in \obj(\scrB(M,N))$, there exists some $I \in \obj(\scrB(M,N))$ such that $I \rightarrow (P,\mu)$. Let $R^{(M \times N)}$ be the free $R$-module with basis $\{(x,y) : x \in M, y \in N\}$. Define:
+		\begin{align*}
+			X = \bigl\{ &(x+x',y) - (x,y) - (x',y), \\
+			       &(x,y+y') - (x,y) - (x,y'), \\
+			       &r(x,y) - (rx,y) \\
+			       &r(x,y) - (x,ry) : x,x' \in M, y,y' \in N, r \in R\bigr\}
+		\end{align*}
+		Consider the quotient $R^{(M \times N)}/\left<X \right>$ and define $x \otimes y := (x,y) + \left<X \right>$. By the above relations we have:
+		\begin{align*}
+			(x+x')\otimes y &= x\otimes y + x' \otimes y \\
+			x \otimes (y + y') &= x \otimes y + x \otimes y'\\
+			r(x \otimes y) &= (rx) \otimes y = x \otimes (ry)
+		\end{align*}
+		Define $\tau:M \times N \rightarrow R^{(M \times N)}/\left<X \right>$ by $\tau(x,y) \mapsto x \otimes y$. This is an $R$-bilinear from the above relations, and makes the pair $\left(R^{(M \times N)}/\left<X \right>, \tau\right)$ into an object of $\scrB(M,N)$.
+
+		Claim: $\left( R^{(M \times N)}/\left<X \right> \right) $ is initial in $\scrB(M,N)$; i.e., for all $(P,\mu) \in \obj(\scrB(M,N))$ there exists a morphism $(R^{(M \times N)}/\left<X \right> , \tau) \rightarrow (P,\mu)$. {\color{red} DNF\ldots }
+	\end{proof}
+
+\begin{definition}
+	The initial object of $\scrB(M,N)$ is called the \emph{tensor product} of $M$ and $N$, and is denoted $M \otimes_R N$.
+\end{definition}
+
+The following universal property fell out of the proof of Theorem~\ref{thm:tensor-init}
+
+\begin{corollary}
+	Let $M$, $N$, and $P$ be $R$-modules. If $\mu:M \times N \rightarrow P$ is an $R$-bilinear map, and $\iota:M \times N \rightarrow M \otimes_R N$ is the natural inclusion taking $(m,n) \mapsto m \otimes n$, then there exists a unique $R$-linear map $f:M \otimes_R N \rightarrow P$ making the following diagram commute:	
+		\begin{center}
+			\begin{tikzcd}
+M \times N \arrow[rd, "\mu"'] \arrow[r, "\iota", hook] & M \otimes_R N \arrow[d, "\exists!f", dotted] \\
+                                                       & P                                           
+\end{tikzcd}
+		\end{center}
+\end{corollary}
+

@@ -1,0 +1,133 @@
+\chapter{The Classical Groups}
+
+\section{The Cayley-Dickson Construction}
+
+\section{Billinear Forms over $\bfK$}
+
+\subsection{Euclidean Norms}
+
+\subsection{Hermitian and Real Symmetric Forms}
+
+\begin{definition}
+	Let $V = \bfK^n$. A bilinear map $h:V \times V \rightarrow \bfK$ is a \emph{Hermitian form} if $\bfK \in \{\bfC,\bfH\}$ and $h$ is sesquilinear and conjugate-symmetric. If $\bfK = \bfR$ and $h$ is symmetric, then we say $h$ is \emph{real symmetric}. Moreover, we say $h$ is:
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep = 1pt, topsep=3pt]
+		\item \emph{positive definite} (resp. \emph{negative definite}) if $h(v,v) > 0$ (resp. $h(v,v) < 0$) for all $v \in V$;
+		\item \emph{positive semidefinite} (resp. \emph{negative semidefinite}) if $h(v,v) \geq 0$ (resp. $h(v,v) \leq 0$) for all $v \in V$;
+		\item \emph{definite} if it is either positive or negative definite; or
+		\item \emph{indefinite} if it is not definite.
+	\end{enumerate}
+	If $h$ is a positive definite Hermitian or real symmetric form, then it is called an \emph{inner product}.
+\end{definition}
+
+If $\bfK \in \{\bfC,\bfH\}$, note that each $h(v,v)$ is real by conjugate symmetry.
+
+\begin{definition}
+	Let $V = \bfK^n$ with basis $\scre$, and let $h$ be a Hermitian or real symmetric form on $V$. The \emph{Gram matrix} of $h$ (with respect to $\scre$) is $[h]_\scre := (a_{ij})$, where $a_{ij} := h(e_i,e_j)$.
+\end{definition}
+
+It follows that $[v]_\scre [h]_\scre [w]_\scre^\ast = h(v,w)$.
+
+\begin{definition}
+	Matrices $A,B \in \Mat_n(\bfK)$ are \emph{congruent} if $B = PAP^\ast$ for some $P \in \GL_n(\bfK)$. This is an equivalence relation, and we write $A \approx B$ if $A$ and $B$ are congruent.
+\end{definition}
+
+\begin{lemma}
+	Let $h$ be a Hermitian or real symmetric form on $\bfK^n$. Then the Gram matrices for $h$ with respect to different bases are congruent. Explicity, if $\scre$ and $\scrv$ are bases for $\bfK^n$, then $[h]_\scrv = [id]_\scrv^\scre [h]_\scre ([\id]_\scrv^\scre)^\ast$. 
+\end{lemma}
+	\begin{proof}
+		We compute:
+		\begin{align*}
+[x]_{\scrv}[h]_{\scrv}[y]_{\scrv}^\ast
+&= h(x,y) \\
+&= [x]_{\scre}[h]_{\scre}[y]_{\scre}^\ast \\
+&= \bigl([x]_{\scrv}[\id]_{\scrv}^{\scre}\bigr)
+   [h]_{\scre}
+   \bigl([y]_{\scrv}[\id]_{\scrv}^{\scre}\bigr)^\ast \\
+&= [x]_{\scrv}[\id]_{\scrv}^{\scre}
+   [h]_{\scre}
+   \bigl([\id]_{\scrv}^{\scre}\bigr)^\ast
+   [y]_{\scrv}^\ast \\
+&= [x]_{\scrv}
+   \Bigl([\id]_{\scrv}^{\scre}[h]_{\scre}
+   \bigl([\id]_{\scrv}^{\scre}\bigr)^\ast\Bigr)
+   [y]_{\scrv}^\ast.		\end{align*}
+   		Hence $[h]_\scrv = [id]_\scrv^\scre [h]_\scre ([\id]_\scrv^\scre)^\ast$. 
+	\end{proof}
+
+\begin{definition}
+	The \emph{standard inner product} on $\bfK^n$ is the positive definite Hermitian or real symmetric form $\left<\cdot,\cdot \right>:\bfK^n \times \bfK^n \rightarrow \bfK$ given by $\left<v,w \right> := vw^\ast$. The \emph{standard norm} on $\bfK^n$ is $\lnorm v \rnorm := \left<v,v \right>^{\frac{1}{2}}$.
+\end{definition}
+
+Note that the Gram matrix for $\left<\cdot,\cdot \right>$ with respect to the standard basis on $\bfK^n$ is $I_n$. Indeed, the $ij^\text{th}$ entry of the Gram matrix is given by $\left<e_i,e_j \right> = e_ie_j^\ast = \delta_{ij}$. 
+
+\subsection{Orthogonality}
+
+\begin{definition}
+	Let $h$ be a Hermitian or real symmetric from on $V := \bfK^n$.
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep=1pt,topsep=3pt]
+		\item Vectors $v,w \in V$ are \emph{orthogonal} with respect to $h$ if $h(v,w) = 0$.
+		\item If $W \subset V$ is a subspace, the \emph{orthogonal complement} of $W$ with respect to $h$ is $W^\perp := \{v \in V : h(w,v) = 0 \text{ for all }w \in W\}$.
+		\item An \emph{orthogonal basis} of $V$ is a basis of mutually orthogonal vectors with respect to $h$.
+		\item The \emph{null space} of $V$ is $V^\perp$. A \emph{null vector} is any $v \in V^\perp$.
+		\item The form $h$ is \emph{nondegenerate} if $V^\perp = \{0\}$, otherwise it is called \emph{degenerate}. We say the form is nondegenerate on a subspace $W$ if $\restr{h}{W}$ is nondegerate.
+	\end{enumerate}
+\end{definition}
+
+\begin{lemma}
+	Let $h$ be a Hermitian or real symmetric form on $V = \bfK^n$. Let $W \subset V$ be a subspace.
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),topsep=-3pt]
+		\item The restriction $\restr{h}{W}$ is nondegenerate if and only if $V = W \oplus W^\perp$.
+		\item If $h$ and $\restr{h}{W}$ are nondegenerate, then $\restr{h}{W^\perp}$ is nondegenerate.
+	\end{enumerate}
+\end{lemma}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+\subsection{Correspondence Between Forms and Matrices}
+
+\begin{definition}
+	Let $A \in \Mat_n(\bfK)$. 
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),itemsep=1pt,topsep=3pt]
+		\item The \emph{adjoint} of $A$ is $A^\ast := (\overline{A})^{\tr}$.
+		\item We say $A$ is \emph{self-adjoint} if $A = A^\ast$.
+		\item If $A$ is self-adjoint, it is called \emph{positive definite} if $vAv^\ast > 0$ for all $v \in \bfK^n$.
+	\end{enumerate}
+\end{definition}
+
+\begin{proposition}
+	A basis $\scre$ for $\bfK^n$ determines a one-to-one correspondence between Hermitian (or real symmetric) forms and Hermitian (or real symmetric) matrices. In particular, identify each form $h$ with its Gram matrix $[h]_\scre$, and identify each Hermitian (or real symmetric) matrix $A$ with the form $h_A(v,w) := [v]_\scre A [w]_\scre^\ast$. Then these identifications are inverses.
+\end{proposition}
+	\begin{proof}
+		Let $h$ be a Hermitian form. Then $h(v,w) = [v]_\scre [h]_\scre [w]_\scre^\ast$. Since $h$ is Hermitian:
+		\begin{align*}
+			[w]_\scre [h]_\scre [v]_\scre^\ast
+			&=h(w,v) \\
+			&= \overline{h(v,w)} \\
+			& = \overline{[v]_\scre [h]_\scre [w]_\scre^\ast} \\
+			&= [w]_\scre [h]_\scre^\ast [v]_\scre^\ast 
+		\end{align*}
+		Since this holds for arbitrary $v,w \in \bfK^n$, it must be that $[h]_\scre = [h]_\scre^\ast$. Thus $[h]_\scre$ is a self-adjoint matrix.
+
+		Conversely, given a self-adjoint matrix $A$, it is easy to check that $h_A(v,w) := [v]_\scre A [w]_\scre^\ast$ is a Hermitian (or real symmetric) form. Since these are easily shown to be inverse assignments, we have the one-to-one correspondence as indicated.
+	\end{proof}
+
+Since self-adjoint matrices can be congruent, the above proposition induces the following equivalence relation on forms.
+
+\begin{definition}
+	Two Hermitian or real symmetric forms $h$ and $h'$ are \emph{isometric}, written $h \approx h'$, if $h' = h \otimes (S \times S)$ for some $S \in \Aut(V)$.
+\end{definition}
+
+\begin{proposition}
+	There is a one-to-one correspondence between isometry classes of Hermitian (or real symmetric) forms and congruence classes of self-adjoint matrices.
+\end{proposition}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+\subsection{Classification of Forms}
+

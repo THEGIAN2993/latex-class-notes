@@ -135,6 +135,8 @@ INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/kastrup/binhex.tex
 INPUT /usr/local/texlive/2025/texmf-dist/tex/generic/kastrup/binhex.tex
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/oberdiek/centernot.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/oberdiek/centernot.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/mathalpha/mathalpha.sty
+INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/mathalpha/mathalpha.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/datetime/datetime.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/datetime/datetime.sty
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/fmtcount/fmtcount.sty

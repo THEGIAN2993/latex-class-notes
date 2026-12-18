@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.21.0 (TeX Live 2025)  (format=lualatex 2025.3.8)  4 OCT 2026 21:17
+This is LuaHBTeX, Version 1.21.0 (TeX Live 2025)  (format=lualatex 2025.3.8)  16 DEC 2026 20:39
  restricted system commands enabled.
  file:line:error style messages enabled.
 **_main.tex
@@ -785,7 +785,19 @@ LaTeX Font Info:    Redeclaring math symbol \ell on input line 245.
 LaTeX Font Info:    Redeclaring math symbol \imath on input line 275.
 LaTeX Font Info:    Redeclaring math symbol \jmath on input line 276.
 LaTeX Font Info:    Redeclaring math symbol \wp on input line 277.
-) (/usr/local/texlive/2025/texmf-dist/tex/latex/datetime/datetime.sty
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/mathalpha/mathalpha.sty
+Package: mathalpha 2025/01/17 - 1.145mathalpha (License LPPL) Michael Sharpe
+ `mathalpha' v1.145, 2025/01/17, a renaming of mathalfa (msharpe)
+LaTeX Font Info:    Redeclaring math alphabet \mathcal on input line 561.
+)
+LaTeX Font Info:    Redeclaring math alphabet \mathscr on input line 22.
+LaTeX Font Info:    Overwriting math alphabet `\mathscr' in version `normal'
+(Font)                  U/zeus/m/n --> U/BOONDOX-cal/m/n on input line 22.
+LaTeX Font Info:    Overwriting math alphabet `\mathscr' in version `bold'
+(Font)                  U/zeus/b/n --> U/BOONDOX-cal/m/n on input line 22.
+LaTeX Font Info:    Overwriting math alphabet `\mathscr' in version `bold'
+(Font)                  U/BOONDOX-cal/m/n --> U/BOONDOX-cal/b/n on input line 23.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/datetime/datetime.sty
 Package: datetime 2015/03/20 v2.60 Date Time Package
  (/usr/local/texlive/2025/texmf-dist/tex/latex/fmtcount/fmtcount.sty
 Package: fmtcount 2025/02/09 v3.10 Displaying the values of LaTeX counters (NT,VB,NE)
@@ -852,7 +864,7 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 Class memoir Warning: The fancyhdr package is not recommended with memoir.
 (memoir)              We have our own well integrated interface to handle
 (memoir)              headers and footers. See the manual section 7.3
-(memoir)              onwards for details. on input line 43.
+(memoir)              onwards for details. on input line 47.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
@@ -925,7 +937,7 @@ Class memoir Warning: The titlesec package is not recommended with memoir.
 (memoir)              With it we loose some of the features provides by the
 (memoir)              class. We provide our own interface to adjust how 
 (memoir)              sections and chapters should look like.
-(memoir)              See the manual sections 6.4 through 6.6 for details.  on input line 182.
+(memoir)              See the manual sections 6.4 through 6.6 for details.  on input line 186.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/titlesec/titlesec.sty
 Package: titlesec 2025/01/04 v2.17 Sectioning titles
@@ -1416,7 +1428,31 @@ Package: nicematrix 2025/03/04 v7.1a Enhanced arrays with the help of PGF/TikZ
 \l__nicematrix_position_int=\count466
 \l__nicematrix_multiplicity_int=\count467
 \l__nicematrix_brace_yshift_dim=\dimen420
-) ("/Users/gcrescenzo/Documents/School/LaTeX Documents/latex-class-notes/makros.tex") (/usr/local/texlive/2025/texmf-dist/tex/latex/newpx/TeXGyrePagellaX.fontspec)
+) ("/Users/gcrescenzo/Documents/School/LaTeX Documents/latex-class-notes/makros.tex") (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count468
+\lst@gtempboxa=\box80
+\lst@token=\toks72
+\lst@length=\count469
+\lst@currlwidth=\dimen421
+\lst@column=\count470
+\lst@pos=\count471
+\lst@lostspace=\dimen422
+\lst@width=\dimen423
+\lst@newlines=\count472
+\lst@lineno=\count473
+\lst@maxwidth=\dimen424
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2024/09/23 1.10c (Carsten Heinz)
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
+\c@lstnumber=\count474
+\lst@skipnumbers=\count475
+\lst@framebox=\box81
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2024/09/23 1.10c listings configuration
+))
+Package: listings 2024/09/23 1.10c (Carsten Heinz)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/newpx/TeXGyrePagellaX.fontspec)
 
 Package fontspec Info: 
 (fontspec)             Font family 'TeXGyrePagellaX(0)' created for font
@@ -1457,65 +1493,65 @@ Package fontspec Info:
 (fontspec)             - 'bold slanted small caps'  (b/scsl) with NFSS spec.:
 (fontspec)             <->"[TeXGyrePagellaX-BoldSlanted.otf]:mode=node;script=latn;language=dflt;+tlig;+tnum;+lnum;+smcp;"
 
-Package translations Info: No language package found. I am going to use `english' as default language. on input line 11.
- (./_main.aux (./ch1.aux))
+Package translations Info: No language package found. I am going to use `english' as default language. on input line 30.
+ (./_main.aux (./ch1.aux) (./ch2.aux) (./ch3.aux))
 \openout1 = _main.aux
 
-LaTeX Font Info:    Checking defaults for OML/npxmi/m/it on input line 11.
-LaTeX Font Info:    Trying to load font information for OML+npxmi on input line 11.
+LaTeX Font Info:    Checking defaults for OML/npxmi/m/it on input line 30.
+LaTeX Font Info:    Trying to load font information for OML+npxmi on input line 30.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/newpx/omlnpxmi.fd
 File: omlnpxmi.fd 2013/03/21 Fontinst v1.933 font definitions for OML/npxmi.
 )
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for U/npxexa/m/n on input line 11.
-LaTeX Font Info:    Trying to load font information for U+npxexa on input line 11.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for U/npxexa/m/n on input line 30.
+LaTeX Font Info:    Trying to load font information for U+npxexa on input line 30.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/newpx/unpxexa.fd
 File: unpxexa.fd 2013/03/24 Fontinst v1.933 font definitions for U/npxexa.
 )
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for LMS/npxsy/m/n on input line 11.
-LaTeX Font Info:    Trying to load font information for LMS+npxsy on input line 11.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for LMS/npxsy/m/n on input line 30.
+LaTeX Font Info:    Trying to load font information for LMS+npxsy on input line 30.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/newpx/lmsnpxsy.fd
 File: lmsnpxsy.fd 2016/07/04 Fontinst v1.933 font definitions for LMS/npxsy.
 )
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for LMX/npxexx/m/n on input line 11.
-LaTeX Font Info:    Trying to load font information for LMX+npxexx on input line 11.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for LMX/npxexx/m/n on input line 30.
+LaTeX Font Info:    Trying to load font information for LMX+npxexx on input line 30.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/newpx/lmxnpxexx.fd
 File: lmxnpxexx.fd 2016/07/04 Fontinst v1.933 font definitions for LMX/npxexx.
 )
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Info: Command `\dddot' is already robust on input line 11.
-LaTeX Info: Command `\ddddot' is already robust on input line 11.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Info: Command `\dddot' is already robust on input line 30.
+LaTeX Info: Command `\ddddot' is already robust on input line 30.
  (/usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count468
-\scratchdimen=\dimen421
-\scratchbox=\box80
-\nofMPsegments=\count469
-\nofMParguments=\count470
-\everyMPshowfont=\toks72
-\MPscratchCnt=\count471
-\MPscratchDim=\dimen422
-\MPnumerator=\count472
-\makeMPintoPDFobject=\count473
-\everyMPtoPDFconversion=\toks73
+\scratchcounter=\count476
+\scratchdimen=\dimen425
+\scratchbox=\box82
+\nofMPsegments=\count477
+\nofMParguments=\count478
+\everyMPshowfont=\toks73
+\MPscratchCnt=\count479
+\MPscratchDim=\dimen426
+\MPnumerator=\count480
+\makeMPintoPDFobject=\count481
+\everyMPtoPDFconversion=\toks74
 ) (/usr/local/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
@@ -1561,8 +1597,8 @@ File: fc-english.def 2016/01/12
 (/usr/local/texlive/2025/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 11.
-Package hyperref Info: Link coloring OFF on input line 11.
+Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 30.
+Package hyperref Info: Link coloring OFF on input line 30.
  (./_main.out) (./_main.out)
 \@outlinefile=\write5
 
@@ -1570,13 +1606,14 @@ Package hyperref Info: Link coloring OFF on input line 11.
 
 Package pgfplots notification 'compat/show suggested version=true': document has been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
-\c__nicematrix_shift_Ldots_last_row_dim=\dimen423
-\c__nicematrix_shift_exterior_Vdots_dim=\dimen424
-\c__nicematrix_innersep_middle_dim=\dimen425
-\c@tabularnotesi=\count474
-\enitdp@tabularnotes=\count475
-\c@tabularnotes*i=\count476
-\enitdp@tabularnotes*=\count477
+\c__nicematrix_shift_Ldots_last_row_dim=\dimen427
+\c__nicematrix_shift_exterior_Vdots_dim=\dimen428
+\c__nicematrix_innersep_middle_dim=\dimen429
+\c@tabularnotesi=\count482
+\enitdp@tabularnotes=\count483
+\c@tabularnotes*i=\count484
+\enitdp@tabularnotes*=\count485
+\c@lstlisting=\count486
 (./_main.toc
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/ot1lmr.fd
@@ -1668,30 +1705,20 @@ LaTeX Font Info:    Font shape `LMX/npxexx/b/n' will be
 (Font)              scaled to size 8.0pt on input line 1.
 LaTeX Font Info:    Font shape `LMX/npxexx/b/n' will be
 (Font)              scaled to size 6.1pt on input line 1.
-)
+
 
 [1{/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}
 
 
-]
+])
+
+[2]
 \openout2 = ch1.aux
  (./ch1.tex
-LaTeX Font Info:    Trying to load font information for U+zeus on input line 10.
- (/usr/local/texlive/2025/texmf-dist/tex/latex/eulervm/uzeus.fd
-File: uzeus.fd 2005/01/11 v4.0 (WaS)
+LaTeX Font Info:    Trying to load font information for U+BOONDOX-cal on input line 10.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/boondox/uboondox-cal.fd
+File: uboondox-cal.fd 2011/04/26 Fontinst v1.933 font definitions for U/BOONDOX-cal.
 )
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 10.95pt on input line 10.
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 8.0pt on input line 10.
-LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 6.1pt on input line 10.
-
-Overfull \hbox (31.4908pt too wide) in paragraph at lines 54--55
-[][]\TU/TeXGyrePagellaX(0)/b/n/10.95 Ex-am-ple 1.1.4. []\TU/TeXGyrePagellaX(0)/m/n/10.95 Let $\U/zeus/m/n/10.95 C$ \TU/TeXGyrePagellaX(0)/m/n/10.95 be a cat-e-gory and let $\LMS/npxsy/m/n/10.95 f\U/zeur/m/n/10.95 B[]\LMS/npxsy/m/n/10.95 g[]$ \TU/TeXGyrePagellaX(0)/m/n/10.95 be a fam-ily of ob-jects in $\U/zeus/m/n/10.95 C$\TU/TeXGyrePagellaX(0)/m/n/10.95 . The cat-e-gory \TU/TeXGyrePagellaX(0)/b/n/10.95 Cocone$\LMS/npxsy/m/n/10.95 ¹f\U/zeur/m/n/10.95 B[]\LMS/npxsy/m/n/10.95 g[]º$
- []
-
-
 
 [1
 
@@ -1718,19 +1745,232 @@ LaTeX Font Info:    Font shape `U/zeuex/m/n' will be
 [5]
 
 [6]
-Overfull \hbox (22.97685pt too wide) in paragraph at lines 337--338
+Overfull \hbox (22.97685pt too wide) in paragraph at lines 352--353
 []\TU/TeXGyrePagellaX(0)/m/n/10.95 The \TU/TeXGyrePagellaX(0)/m/it/10.95 de-ter-mi-nant \TU/TeXGyrePagellaX(0)/m/n/10.95 is a map $[] \OT1/lmr/m/n/10.95 : [][]\LMS/npxsy/m/n/10.95 ¹\U/zeur/m/n/10.95 R\LMS/npxsy/m/n/10.95 º ! \U/zeur/m/n/10.95 R$ \TU/TeXGyrePagellaX(0)/m/n/10.95 given by $\LMS/npxsy/m/n/10.95 ¹\U/zeur/m/n/10.95 a[]\LMS/npxsy/m/n/10.95 º 7! [][]¹^^@\OT1/lmr/m/n/10.95 1\LMS/npxsy/m/n/10.95 º[]\U/zeur/m/n/10.95 a[]a[] [] a[]$\TU/TeXGyrePagellaX(0)/m/n/10.95 . 
  []
 
 
+LaTeX Warning: Reference `prop:hom-isom-mat' on page 7 undefined on input line 383.
 
-[7])
+
+LaTeX Warning: Reference `prop:hom-isom-mat' on page 7 undefined on input line 391.
+
+
+
+[7]
 
 [8]
+
+[9])
+
+[10]
+\openout2 = ch2.aux
+ (./ch2.tex
+
+[11
+
+
+
+
+]
+
+[12]
+LaTeX Font Info:    Font shape `OML/npxmi/m/it' will be
+(Font)              scaled to size 10.0pt on input line 111.
+LaTeX Font Info:    Font shape `OML/npxmi/m/it' will be
+(Font)              scaled to size 7.3pt on input line 111.
+LaTeX Font Info:    Font shape `LMS/npxsy/m/n' will be
+(Font)              scaled to size 10.0pt on input line 111.
+LaTeX Font Info:    Font shape `LMS/npxsy/m/n' will be
+(Font)              scaled to size 7.3pt on input line 111.
+LaTeX Font Info:    Font shape `LMX/npxexx/m/n' will be
+(Font)              scaled to size 10.0pt on input line 111.
+LaTeX Font Info:    Font shape `LMX/npxexx/m/n' will be
+(Font)              scaled to size 7.3pt on input line 111.
+LaTeX Font Info:    Font shape `U/npxmia/m/it' will be
+(Font)              scaled to size 10.0pt on input line 111.
+LaTeX Font Info:    Font shape `U/npxmia/m/it' will be
+(Font)              scaled to size 7.3pt on input line 111.
+LaTeX Font Info:    Font shape `U/npxsym/m/n' will be
+(Font)              scaled to size 10.0pt on input line 111.
+LaTeX Font Info:    Font shape `U/npxsym/m/n' will be
+(Font)              scaled to size 7.3pt on input line 111.
+LaTeX Font Info:    Font shape `U/npxsyc/m/n' will be
+(Font)              scaled to size 10.0pt on input line 111.
+LaTeX Font Info:    Font shape `U/npxsyc/m/n' will be
+(Font)              scaled to size 7.3pt on input line 111.
+LaTeX Font Info:    Font shape `U/npxexa/m/n' will be
+(Font)              scaled to size 10.0pt on input line 111.
+LaTeX Font Info:    Font shape `U/npxexa/m/n' will be
+(Font)              scaled to size 7.3pt on input line 111.
+LaTeX Font Info:    Font shape `U/zeur/m/n' will be
+(Font)              scaled to size 10.0pt on input line 111.
+LaTeX Font Info:    Font shape `U/zeur/m/n' will be
+(Font)              scaled to size 7.3pt on input line 111.
+LaTeX Font Info:    Font shape `OML/npxmi/b/it' will be
+(Font)              scaled to size 10.0pt on input line 111.
+LaTeX Font Info:    Font shape `OML/npxmi/b/it' will be
+(Font)              scaled to size 7.3pt on input line 111.
+LaTeX Font Info:    Font shape `LMS/npxsy/b/n' will be
+(Font)              scaled to size 10.0pt on input line 111.
+LaTeX Font Info:    Font shape `LMS/npxsy/b/n' will be
+(Font)              scaled to size 7.3pt on input line 111.
+LaTeX Font Info:    Font shape `LMX/npxexx/b/n' will be
+(Font)              scaled to size 10.0pt on input line 111.
+LaTeX Font Info:    Font shape `LMX/npxexx/b/n' will be
+(Font)              scaled to size 7.3pt on input line 111.
+
+
+[13]
+
+[14]
+
+[15]
+
+[16]
+
+[17]
+
+[18]
+
+[19]
+
+LaTeX Warning: Reference `' on page 20 undefined on input line 529.
+
+LaTeX Font Info:    Font shape `OML/npxmi/m/it' will be
+(Font)              scaled to size 12.0pt on input line 594.
+LaTeX Font Info:    Font shape `OML/npxmi/m/it' will be
+(Font)              scaled to size 8.8pt on input line 594.
+LaTeX Font Info:    Font shape `OML/npxmi/m/it' will be
+(Font)              scaled to size 6.6pt on input line 594.
+LaTeX Font Info:    Font shape `LMS/npxsy/m/n' will be
+(Font)              scaled to size 12.0pt on input line 594.
+LaTeX Font Info:    Font shape `LMS/npxsy/m/n' will be
+(Font)              scaled to size 8.8pt on input line 594.
+LaTeX Font Info:    Font shape `LMS/npxsy/m/n' will be
+(Font)              scaled to size 6.6pt on input line 594.
+LaTeX Font Info:    Font shape `LMX/npxexx/m/n' will be
+(Font)              scaled to size 12.0pt on input line 594.
+LaTeX Font Info:    Font shape `LMX/npxexx/m/n' will be
+(Font)              scaled to size 8.8pt on input line 594.
+LaTeX Font Info:    Font shape `LMX/npxexx/m/n' will be
+(Font)              scaled to size 6.6pt on input line 594.
+LaTeX Font Info:    Font shape `U/npxmia/m/it' will be
+(Font)              scaled to size 12.0pt on input line 594.
+LaTeX Font Info:    Font shape `U/npxmia/m/it' will be
+(Font)              scaled to size 8.8pt on input line 594.
+LaTeX Font Info:    Font shape `U/npxmia/m/it' will be
+(Font)              scaled to size 6.6pt on input line 594.
+LaTeX Font Info:    Font shape `U/npxsym/m/n' will be
+(Font)              scaled to size 12.0pt on input line 594.
+LaTeX Font Info:    Font shape `U/npxsym/m/n' will be
+(Font)              scaled to size 8.8pt on input line 594.
+LaTeX Font Info:    Font shape `U/npxsym/m/n' will be
+(Font)              scaled to size 6.6pt on input line 594.
+LaTeX Font Info:    Font shape `U/npxsyc/m/n' will be
+(Font)              scaled to size 12.0pt on input line 594.
+LaTeX Font Info:    Font shape `U/npxsyc/m/n' will be
+(Font)              scaled to size 8.8pt on input line 594.
+LaTeX Font Info:    Font shape `U/npxsyc/m/n' will be
+(Font)              scaled to size 6.6pt on input line 594.
+LaTeX Font Info:    Font shape `U/npxexa/m/n' will be
+(Font)              scaled to size 12.0pt on input line 594.
+LaTeX Font Info:    Font shape `U/npxexa/m/n' will be
+(Font)              scaled to size 8.8pt on input line 594.
+LaTeX Font Info:    Font shape `U/npxexa/m/n' will be
+(Font)              scaled to size 6.6pt on input line 594.
+LaTeX Font Info:    Font shape `U/zeur/m/n' will be
+(Font)              scaled to size 12.0pt on input line 594.
+LaTeX Font Info:    Font shape `U/zeur/m/n' will be
+(Font)              scaled to size 8.8pt on input line 594.
+LaTeX Font Info:    Font shape `U/zeur/m/n' will be
+(Font)              scaled to size 6.6pt on input line 594.
+LaTeX Font Info:    Font shape `OML/npxmi/b/it' will be
+(Font)              scaled to size 12.0pt on input line 594.
+LaTeX Font Info:    Font shape `OML/npxmi/b/it' will be
+(Font)              scaled to size 8.8pt on input line 594.
+LaTeX Font Info:    Font shape `OML/npxmi/b/it' will be
+(Font)              scaled to size 6.6pt on input line 594.
+LaTeX Font Info:    Font shape `LMS/npxsy/b/n' will be
+(Font)              scaled to size 12.0pt on input line 594.
+LaTeX Font Info:    Font shape `LMS/npxsy/b/n' will be
+(Font)              scaled to size 8.8pt on input line 594.
+LaTeX Font Info:    Font shape `LMS/npxsy/b/n' will be
+(Font)              scaled to size 6.6pt on input line 594.
+LaTeX Font Info:    Font shape `LMX/npxexx/b/n' will be
+(Font)              scaled to size 12.0pt on input line 594.
+LaTeX Font Info:    Font shape `LMX/npxexx/b/n' will be
+(Font)              scaled to size 8.8pt on input line 594.
+LaTeX Font Info:    Font shape `LMX/npxexx/b/n' will be
+(Font)              scaled to size 6.6pt on input line 594.
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 594.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 594.
+
+
+
+[20]
+
+[21]
+Overfull \hbox (11.37764pt too wide) in paragraph at lines 610--611
+[]\TU/TeXGyrePagellaX(0)/m/n/10.95 The proof that $\U/zeur/m/n/10.95 V[]$ \TU/TeXGyrePagellaX(0)/m/n/10.95 is a $\U/zeur/m/n/10.95 k\LMS/npxsy/m/n/10.95 »\U/zeur/m/n/10.95 x\LMS/npxsy/m/n/10.95 ¼$\TU/TeXGyrePagellaX(0)/m/n/10.95 -module is omit-ted. Let $\U/zeur/m/n/10.95 v \LMS/npxsy/m/n/10.95 2 \U/zeur/m/n/10.95 V[]$\TU/TeXGyrePagellaX(0)/m/n/10.95 . Note that the set $\LMS/npxsy/m/n/10.95 f\U/zeur/m/n/10.95 v\OT1/lmr/m/n/10.95 , \U/zeur/m/n/10.95 Tv\OT1/lmr/m/n/10.95 , \U/zeur/m/n/10.95 T[]v\OT1/lmr/m/n/10.95 , [] , \U/zeur/m/n/10.95 T[]v\LMS/npxsy/m/n/10.95 g$
+ []
+
+
+LaTeX Warning: Reference `' on page 22 undefined on input line 647.
+
+
+
+[22]
+
+[23]
+
+[24]
+
+[25]
+
+[26])
+
+[27]
+\openout2 = ch3.aux
+ (./ch3.tex
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 5.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\m@thbbch@rK' on input line 5.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 5.
+
+
+
+[28
+
+
+
+
+]
+
+[29]
+Overfull \hbox (0.20988pt too wide) in paragraph at lines 119--120
+[]\TU/TeXGyrePagellaX(0)/m/n/10.95 Since self-adjoint ma-tri-ces can be con-gru-ent, the above propo-si-tion in-duces the fol-low-ing equiv-
+ []
+
+)
+
+[30]
 \tf@toc=\write6
 
 \openout6 = _main.toc
- (./_main.aux (./ch1.aux))
+ (./_main.aux (./ch1.aux) (./ch2.aux) (./ch3.aux))
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2020/03/25>
@@ -1740,24 +1980,27 @@ L3 programming layer <2020/03/25>
 LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 1.64499pt have occurred.
 
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `_main.out' has not changed.
-(rerunfilecheck)             Checksum: ECEC1DF89C057DB27382939B4981ABD5;1530.
+(rerunfilecheck)             Checksum: 7BD2812E6CB4E80E0EE39FC9F422AC0F;7154.
 )
 
 Here is how much of LuaTeX's memory you used:
- 51283 strings out of 475506
+ 53716 strings out of 475506
  125061,1977958 words of node,token memory allocated
- 1461 words of node memory still in use:
-   7 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 60 attribute, 200 glue_spec, 60 attribute_list, 5 write nodes
-   avail lists: 1:3,2:3949,3:1805,4:74,5:673,6:71,7:7550,8:57,9:1338,10:12,11:334
- 72687 multiletter control sequences out of 65536+600000
- 338 fonts using 25998087 bytes
- 107i,17n,104p,1115b,1405s stack positions out of 10000i,1000n,20000p,200000b,200000s
-{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/newpx/px-lms.enc}</usr/local/texlive/2025/texmf-dist/fonts/opentype/public/newpx/TeXGyrePagellaX-Italic.otf></usr/local/texlive/2025/texmf-dist/fonts/opentype/public/newpx/TeXGyrePagellaX-Bold.otf></usr/local/texlive/2025/texmf-dist/fonts/opentype/public/newpx/TeXGyrePagellaX-Regular.otf></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newpx/NewPXMI_gnu.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/euex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eurm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eurm7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eusm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eusm7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newpx/pxmiaX.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newpx/pxsys.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txsym.pfb>
-Output written on _main.pdf (9 pages, 202503 bytes).
+ 2065 words of node memory still in use:
+   7 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 211 attribute, 200 glue_spec, 211 attribute_list, 5 write nodes
+   avail lists: 1:4,2:3647,3:1805,4:1070,5:1204,6:139,7:7550,8:72,9:4143,10:12,11:500
+ 74621 multiletter control sequences out of 65536+600000
+ 539 fonts using 40686399 bytes
+ 107i,18n,104p,1115b,1405s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2025/texmf-dist/fonts/opentype/public/lm/lmmono8-regular.otf></usr/local/texlive/2025/texmf-dist/fonts/opentype/public/lm/lmmono10-regular.otf>{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/newpx/px-lms.enc}</usr/local/texlive/2025/texmf-dist/fonts/opentype/public/newpx/TeXGyrePagellaX-Italic.otf></usr/local/texlive/2025/texmf-dist/fonts/opentype/public/newpx/TeXGyrePagellaX-Bold.otf></usr/local/texlive/2025/texmf-dist/fonts/opentype/public/newpx/TeXGyrePagellaX-Regular.otf></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newpx/NewPXMI_gnu.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/euex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eurm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eurm7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newpx/pxmiaX.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newpx/pxsys.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txexas.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/txfonts/txsyc.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/boondox/zxxrw8a.pfb>
+Output written on _main.pdf (32 pages, 357032 bytes).
 
-PDF statistics: 256 PDF objects out of 1000 (max. 8388607)
- 220 compressed objects within 3 object streams
- 88 named destinations out of 1000 (max. 131072)
- 96 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 779 PDF objects out of 1000 (max. 8388607)
+ 708 compressed objects within 8 object streams
+ 362 named destinations out of 1000 (max. 131072)
+ 328 words of extra memory for PDF output out of 10000 (max. 100000000)
 

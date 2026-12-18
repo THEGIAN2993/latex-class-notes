@@ -5,15 +5,34 @@
 \usepackage{nicematrix}
 \input{/Users/gcrescenzo/Documents/School/LaTeX Documents/latex-class-notes/makros.tex}
 \renewcommand*{\emph}[1]{\textit{#1}}
+\renewcommand*{\mathbf}[1]{\varmathbb{#1}}
 
 \renewcommand{\projecttitle}{Linear Algebra \& Module Theory}
+\usepackage{xcolor}
+\usepackage{listings}
+\lstdefinestyle{pseudocode}{
+    basicstyle=\ttfamily\small,
+    mathescape=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    numbers=none,
+    frame=none,
+    xleftmargin=1.5em,
+    backgroundcolor=\color{gray!10},
+    framesep=8pt,
+    frame=single,
+    framerule=0pt,
+    morecomment = [l]{\%},
+    commentstyle=\color{green!50!black}
+}
 
 \begin{document}
 
 \pagenumbering{roman}
 \chapter*{Preface}
 \vspace{-35pt}
-\noindent After introducing categories, we will study modules, which are vector spaces over commutative rings. These are the basis for a proper treatment of linear algebra, but also for the study of sheaf cohomology in algebraic geometry. We will develop the deep and great idea of universal properties, which changed the way we think about mathematics. The main theorem of the course is the fundamental theorem of finitely generated modules over a PID, which classifies finitely generated abelian groups and provides the correct theoretical framework for computing canonical forms of linear transformations. We will spend the rest of the course on applications of these ideas to bilinear forms and matrix Lie groups. Snarf
+\noindent After introducing categories, we will study modules, which are vector spaces over commutative rings. These are the basis for a proper treatment of linear algebra, but also for the study of sheaf cohomology in algebraic geometry. We will develop the deep and great idea of universal properties, which changed the way we think about mathematics. The main theorem of the course is the fundamental theorem of finitely generated modules over a PID, which classifies finitely generated abelian groups and provides the correct theoretical framework for computing canonical forms of linear transformations. We will spend the rest of the course on applications of these ideas to bilinear forms and matrix Lie groups. 
 
 \vspace{-35pt}
 \tableofcontents
@@ -22,6 +41,8 @@
 Last update: \today
 
 \include{ch1.tex}
+\include{ch2.tex}
+\include{ch3.tex}
 
 \iffalse
 \begin{appendices}

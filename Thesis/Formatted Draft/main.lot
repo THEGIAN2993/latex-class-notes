@@ -1,0 +1,4 @@
+\hbox to \linewidth {\hspace {0em}Table\hfill Page}
+\contentsline {table}{\numberline {A.1}{\ignorespaces This is the caption for the first table.}}{4}{table.caption.9}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces This is the caption for another table.}}{5}{table.caption.11}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces This is the caption for yet another table.}}{8}{table.caption.16}%

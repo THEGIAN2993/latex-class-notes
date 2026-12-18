@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1791225418.80967 "_main.tex" "_main.pdf" "_main" 1791225420.99007 0
-  "/Users/gcrescenzo/Documents/School/LaTeX Documents/latex-class-notes/makros.tex" 1790877134.13909 21709 564fdad756e88333fe59ddb4c740c7df ""
-  "/Users/gcrescenzo/Documents/School/LaTeX Documents/latex-class-notes/preamble-notes.tex" 1790825276.23081 6186 e4afcd5c8521ec209f4f9024bdd6d6e0 ""
+["pdflatex"] 1797536386.44884 "_main.tex" "_main.pdf" "_main" 1797536388.64085 0
+  "/Users/gcrescenzo/Documents/School/LaTeX Documents/latex-class-notes/makros.tex" 1797104422.89932 22721 d9b755d3af334c9c062e3e5608d7568a ""
+  "/Users/gcrescenzo/Documents/School/LaTeX Documents/latex-class-notes/preamble-notes.tex" 1797105389.97301 6377 70078c32c249d013c5a496f2ae8d7430 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/newpx/px-lms.enc" 1699652218 3877 2ca811886181a05a861d20a35de75e06 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/newpx/zpl_TOsF.enc" 1694207779 2688 c4453cc5ea1d5eadb4ed2ca5fa23d7e7 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
@@ -270,6 +270,7 @@
   "/usr/local/texlive/2025/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty" 1724879202 4674 22943918cc84173478a588d6efbc800b ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/l3packages/xparse/xparse.sty" 1724879202 9783 ab4bee47700c04aadedb8da27591b0ab ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg" 1279039959 678 4792914a8f45be57bb98413425e4c7af ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/mathalpha/mathalpha.sty" 1737234291 58398 de449c7a7f76bb3f4e73c63d509bd0a9 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/mathtools/mathtools.sty" 1728349409 62711 3b0ed1d68b598a75677c10d16646d5e5 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/mathtools/mhsetup.sty" 1616101747 5582 a43dedf8e5ec418356f1e9dfe5d29fc3 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/memoir/mem10.clo" 1659128422 4184 029c4bb5f918651cccc3fd1b9fd1637d ""
@@ -335,13 +336,13 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1758769034 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741450574 3345740 46b66fdb0378f7bf5921b5eabf1762b8 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "_main.aux" 1791225420.85048 425 59f02e5c215da1b8db90f2af42c1a564 "pdflatex"
-  "_main.out" 1791225420.85549 2135 8940150f8b69b857fc433ee8cc7a22ff "pdflatex"
-  "_main.tex" 1791214515.6254 1018 655b6b91c611ca9a1c69a1e3a57688b4 ""
-  "_main.toc" 1791225420.8593 1041 1e976ff5267a4433c8c8ae77c154acd2 "pdflatex"
-  "ch1.aux" 1791225420.79649 8941 1656d2ec824fc4fad429019f30b52045 "pdflatex"
+  "_main.aux" 1797536388.49927 425 59f02e5c215da1b8db90f2af42c1a564 "pdflatex"
+  "_main.out" 1797536388.50035 2135 8940150f8b69b857fc433ee8cc7a22ff "pdflatex"
+  "_main.tex" 1797536385.94869 1018 655b6b91c611ca9a1c69a1e3a57688b4 ""
+  "_main.toc" 1797536388.50376 1041 1e976ff5267a4433c8c8ae77c154acd2 "pdflatex"
+  "ch1.aux" 1797536388.4442 8941 1656d2ec824fc4fad429019f30b52045 "pdflatex"
   "ch1.tex" 1791225417.98979 30607 8c8f1dde97043ae68e54646015a53ad2 ""
-  "exercises.aux" 1791225420.85003 3087 c37d91acaba6f4a8281b7b0ae49258a4 "pdflatex"
+  "exercises.aux" 1797536388.49518 3087 c37d91acaba6f4a8281b7b0ae49258a4 "pdflatex"
   "exercises.tex" 1790870025.50527 11397 8349a1edf324c20d453b8fac932f2141 ""
   "kbordermatrix.sty" 1784830412 5726 584cfc0835d134b65817a1c97e21100e ""
   (generated)

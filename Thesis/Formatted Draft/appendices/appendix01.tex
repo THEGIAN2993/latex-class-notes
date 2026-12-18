@@ -1,0 +1,131 @@
+\chapter{Topological Preliminaries}
+
+\section{Topological Vector Spaces}
+
+\section{Nets}
+
+\subsection{Motivation}
+
+Let $X$ be a topological space. Recall from a standard point-set topology course that if $\{x_n\}_{n = 1}^\infty$ is a sequence in $A \subset X$ converging to a point $x_0 \in X$, then $x_0 \in \cl(A)$. The converse of this statement holds if $X$ is metrizable, which gives us the set equality:
+\[
+	\cl(A) = \{x \in X : \text{ there is a sequence in $A$ converging to $x$}\}.
+\] 
+Thus, when $X$ is metrizable, knowing all convergent sequences and their limits determines the closures of every subset. This determines all closed sets, and hence the topology on $X$. This is a very nice property, but can fail in general topological spaces. An example discussed by Megginson \cite{megginson1998} shows that two distinct topologies can have exactly the same convergent sequences and limits. We will present this example as the following theorem.
+\begin{theorem}[Schur's Theorem]
+	Let $\Omega$ be an infinite set. The weak topology and norm topology of $\ell^1(\Omega)$ has the same convergent sequences and limits.
+\end{theorem}
+This is a devastating result. Fortunately, there is a generalization of sequences which are still able to characterize topological spaces.
+
+\subsection{Basic Properties of Nets}
+
+If $X$ is a metrizable space, the converse of the above fact depended on $X$ being \emph{first countable}; i.e., the collection of neighborhoods around a point in $X$ is countable. For general topological spaces, and especially topological vector spaces, there may be an uncountable collection of neighborhoods of a point in our space. As a result, the natural numbers are "too small" to capture convergence, continuity, and compactness in general.
+
+\begin{definition}
+	A \emph{directed set} is a partially ordered set $(I, \leq)$ in which every finite subset has an upperbound; i.e., for any $i,j \in I$ there exists $k \in I$ with $i \leq k$ and $j \leq k$.	
+\end{definition}
+
+The natural numbers $\bfN$ indeed form a directed set. There are two important examples of directed sets which will be used frequently. If $X$ is a topological space and $x \in X$, then the set $\scrN$ of all neighborhoods of $x$ directed by reverse inclusion form a directed set. Likewise, the cartesian product of two directed sets is also a directed set.
+
+\begin{definition}
+	Let $I$ be a directed set. A \emph{net} in a topological space $X$ is a map $I \rightarrow X$ given by $\alpha \mapsto x_\alpha$. The mapping is typically denoted by $\left<x_\alpha \right>_{\alpha \in I}$ or simply $\left<x_\alpha \right>$ if the context of the directed set is clear.
+\end{definition}
+
+\begin{definition}
+	Let $X$ be a topological space, $E$ a subset of $X$, and $\left<x_\alpha \right>_{\alpha \in I}$ a net in $X$.
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),topsep=-3pt]
+		\item $\left<x_\alpha \right>$ is \emph{eventually} in $E$ if there exists $A \in I$ such that $x_\alpha \in E$ for every $\alpha \geq A$.
+		\item A point $x \in X$ is a \emph{limit} of $\left<x_\alpha \right>$ if for every neighborhood $U$ of $x$, $\left<x_\alpha \right>$ is eventually in $U$. We say that $\left<x_\alpha \right>$ \emph{converges} to $x$ and write $x_\alpha \rightarrow x$.
+	\end{enumerate}
+\end{definition}
+
+These definition do indeed generalize sequence convergence. If $I = \bfN$, then $x \in X$ is a limit of $\left<x_n \right>$ if, for every neighborhood $U$ of $x$, $\left<x_n \right>$ is eventually in $U$. Unravelling further, $\left<x_n \right>$ is eventually in $U$ if there exists $N \in \bfN$ such that $x_n \in U$ for all $n \geq N$. This is precisely the definition of sequence converges. 
+
+\begin{definition}
+	Let $X$ be a topological space, $E$ a subset of $X$, and $\left<x_\alpha \right>_{\alpha \in I}$ a net in $X$.
+	\mbox{}
+	\begin{enumerate}[label = (\arabic*),topsep=-3pt]
+		\item $\left<x_\alpha \right>$ is \emph{frequently} in $E$ if for every $\alpha \in I$, there exists $\beta \geq \alpha$ such that $x_\beta \in E$.
+		\item A point $x \in X$ is a \emph{cluster point} of $\left<x_\alpha \right>$ if for every neighborhood $U$ of $x$, $\left<x_\alpha \right>$ is frequently in $U$.
+	\end{enumerate}
+\end{definition}
+
+\begin{proposition}
+	Let $X$ be a topological space and $E$ a subset of $X$. If $\left<x_\alpha \right>_{\alpha \in I}$ is eventually in $E$, then $\left<x_\alpha \right>_{\alpha \in I}$ is frequently in $E$.
+\end{proposition}
+	\begin{proof}
+		Let $\alpha_0 \in I$. Since $\left<x_\alpha \right>$ is eventually in $E$, there exists $A \in I$ such that $x_\alpha \in E$ for all $\alpha \geq A$. Since $I$ is a directed set, there exists $k \in I$ such that $\alpha_0 \leq k$ and $\alpha \leq k$. Hence $x_k \in E$, so $\left<x_\alpha \right>$ is frequently in $E$.
+	\end{proof}
+
+\begin{proposition}\label{prop:net-lim-pt}
+	Let $X$ be a topological space, $E$ a subset of $X$, and $x \in X$. Then $x$ is a limit point of $E$ (i.e., $E \cap (U \setminus \{x\}) \neq \emptyset$ for every neighborhood $U$ of $x$) if and only if there is a net in $E \setminus \{x\}$ that converges to $x$.
+\end{proposition}
+	\begin{proof}
+		Let $x$ be a limit point of $E$. Let $\scrN$ be the collection of neighborhoods of $x$ directed by reverse inclusion. Define a net $\left<x_U \right>_{U \in \scrN}$ as follows: for each $U \in \scrN$ pick $x_U \in E \cap (U \setminus \{x\}) \neq \emptyset$. It remains to show that $\left<x_U \right>_{U \in \scrN}$ converges to $x$. Let $V$ be a neighborhood of $x$. If $U \subseteq V$ (i.e., $U \geq V$), then:
+		\[
+			x_U \in E \cap (U \setminus \{x\}) \subseteq E \cap (V \setminus \{x\}) \subseteq V.
+		\]
+		Thus $x_U \rightarrow x$ and $\left<X_U \right>_{U \in \scrN} \subseteq E \setminus \{ x\}$.
+
+		Conversely, if $\left<x_\alpha \right>_{\alpha \in I} \subset E m\setminus \{x\}$ and $x_\alpha \rightarrow x$, then for each neighborhood $U$ of $x$ there exists $A \in I$ with $x_A \in U$. Hence $E \cap (U \setminus \{x\})$ is nonempty for every neighborhood $U$ of $x$, so $x$ is a limit point of $E$.
+	\end{proof}
+
+\begin{proposition}\label{prop:net-cl}
+	If $X$ is a topological space, $E$ is a subset of $X$, and $x \in X$, then $x \in \cl(E)$ if and only if there is a net in $E$ converging to $x$.
+\end{proposition}
+	\begin{proof}
+		The forward direction follows similarly to the forward direction of Proposition~\ref{prop:net-lim-pt}. Conversely, if $\left<x_\alpha \right> \subset E$ and $x_\alpha \rightarrow x$, then for every neighborhood $U$ of $x$ there exists $A \in I$ such that $x_A \in U$. Hence $E \cap U \neq \emptyset$ for every neighborhood $U$ of $x$, hence $x \in \cl(E)$.
+	\end{proof}
+
+\begin{proposition}\label{prop:net-cont}
+	If $X$ and $Y$ are topological spaces and $f:X \rightarrow Y$, then $f$ is continuous at $x \in X$ if and only if for every net $\left<x_\alpha \right>$ converging to $x$, $\left<f(x_\alpha) \right>$ converges to $f(x)$. 
+\end{proposition}
+	\begin{proof}
+		Suppose $f$ is continuous at $x$. Let $V$ be a neighborhood of $f(x)$. Then $x$ is a neighborhood of $f^{-1}(V)$. If $\left<x_\alpha \right>_{\alpha \in I}$ is a net converging to $x$, then $\left<x_\alpha \right>_{\alpha \in I}$ is eventually in $f^{-1}(V)$. Hence there exists some $A \in I$ such that for all $\alpha \geq A$, we have $x_\alpha \in f^{-1}(V)$. In particular, $f(x_\alpha) \in V$, and so $\left<f(x_\alpha) \right>_{\alpha \in I}$ is eventually in $V$. Since $V$ was an arbitrary neighborhood of $f(x)$, the net $\left<f(x_\alpha) \right>_{\alpha \in I}$ converges to $f(x)$.
+
+		Conversely, suppose $f$ is not continuous at $x$. Then there is a neighborhood $V$ of $f(x)$ such that $f^{-1}(V)$ is not a neighborhood of $x$. If $f^{-1}(V)$ is not a neighborhood of $x$, then $x \not\in f^{-1}(V)^o$, which means $x \in (f^{-1}(V)^o)^c = \cl(f^{-1}(V^c))$ Hence by Proposition~\ref{prop:net-cl}, there is a net $\left<x_\alpha \right>$ in $f^{-1}(V^c)$ converging to $x$. Hence each $f(x_\alpha) \in V^c$, or equivalently $f(x_\alpha) \not\in V$. Thus $f(x_\alpha) \not\rightarrow f(x)$.	
+	\end{proof}
+
+\subsection{Subnets}
+
+\begin{definition}
+	Let $I$ be a directed set. A subset $J \subseteq I$ is \emph{cofinal} if for each $\alpha \in I$, there exists $\beta \in J$ such that $\alpha \leq \beta$.
+\end{definition}
+
+\begin{proposition}
+	If $I$ is a directed set and $J$ is cofinal in $I$, then $J$ is a directed set.
+\end{proposition}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+\begin{definition}
+	Let $X$ be a topological space, $\left<x_\alpha \right>: I \rightarrow X$ a net, and $J$ a directed set. The composition $J \xrightarrow{\phantom{\langle}f\phantom{\rangle}} I \xrightarrow{\left<x_\alpha \right>} X$ is called a \emph{subnet}, denoted by $\left<y_\beta \right>_{\beta \in J}$, if $f$ satisfies the following:
+	\mbox{}
+	\begin{itemize}[itemsep=1pt,topsep=3pt]
+		\item for every $\alpha \in I$, there exists $\beta_0 \in J$ such that $f(\beta) \geq \alpha$ whenever $\beta \geq \beta_0$;
+		\item $y_\beta = x_{f(\beta)}$.
+	\end{itemize}
+\end{definition}
+
+\begin{proposition}
+	If $X$ be a topological space and $\left< x_\alpha\right>_{\alpha \in I}$ is a net in $X$, then $x \in X$ is a cluster point if and only if $\left<x_\alpha \right>$ has a subnet convering to $x$.
+\end{proposition}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+\begin{theorem}
+	A topological space $X$ is Hausdorff if and only if every net in $X$ converges to at most one point. 
+\end{theorem}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
+\begin{theorem}
+	Let $X$ be a topological space. Then $X$ is compact if and only if every net admits a convergent subnet.
+\end{theorem}
+	\begin{proof}
+		{\color{red} \qedhere}
+	\end{proof}
+
